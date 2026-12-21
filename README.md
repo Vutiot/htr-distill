@@ -91,6 +91,12 @@ counts as an empty transcription.
 ## Metrics
 
 - CER / WER: total edits over total reference characters (spaces included) / words.
+- Normalisation levels (`htr_distill.normalize`), each including the previous ones:
+  `raw` → `unicode` (quotes, dashes, ligatures) → `conventions` (dataset profile: POPP ditto
+  marks and `!`/`?` markers, RIMES `¤` markers) → `case` → `punct` → `accents`. The drop
+  from one level to the next says how much of the CER is a convention gap rather than a
+  misreading. `python -m htr_distill.normalize popp "d° Jean ?18377"` shows one line at
+  every level.
 - Error breakdown: substitution, deletion and insertion rates (characters), word insertion rate.
 - Correction rate (with `--lexicon`): word substitutions where the output is a dictionary
   word and the reference is not. This is the VLM failure mode ("fixing" what it reads) that

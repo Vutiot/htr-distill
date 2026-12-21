@@ -16,7 +16,8 @@ import json
 from pathlib import Path
 
 from .data import read_gt, read_jsonl
-from .metrics import Normalizer, evaluate, load_lexicon, paired_bootstrap, raw
+from .metrics import evaluate, load_lexicon, paired_bootstrap
+from .normalize import LEVELS, PROFILES, guess_profile, normalizer
 
 
 def load_pairs(
@@ -35,13 +36,19 @@ def score(
     lexicon: set[str] | None = None,
     n_boot: int = 2000,
     only_predicted: bool = False,
+    profile: str | None = None,
 ):
+    """Metrics at every normalisation level; ``raw`` and ``normalized`` (= all levels) are
+    also kept as top-level keys."""
     ids, refs, hyps, missing = load_pairs(gt_path, pred_path, only_predicted)
-    out = {"gt": str(gt_path), "pred": str(pred_path), "missing": missing}
+    profile = profile or guess_profile(gt_path)
+    out = {"gt": str(gt_path), "pred": str(pred_path), "missing": missing, "profile": profile, "levels": {}}
     arrays = {}
-    for name, norm in (("raw", raw), ("normalized", Normalizer())):
-        rep, arrays[name] = evaluate(refs, hyps, normalizer=norm, lexicon=lexicon, n_boot=n_boot)
-        out[name] = rep.as_dict()
+    for level in LEVELS:
+        rep, arrays[level] = evaluate(refs, hyps, normalizer=normalizer(level, profile), lexicon=lexicon, n_boot=n_boot)
+        out["levels"][level] = rep.as_dict()
+    out["raw"], out["normalized"] = out["levels"]["raw"], out["levels"][LEVELS[-1]]
+    arrays["normalized"] = arrays[LEVELS[-1]]
     return out, arrays
 
 
@@ -52,6 +59,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--compare", type=Path, help="second predictions file for a paired test")
     p.add_argument("--lexicon", type=Path, help="word list used for the correction rate")
     p.add_argument("--out", type=Path, help="write the JSON report here")
+    p.add_argument("--profile", choices=sorted(PROFILES), help="dataset conventions (default: guessed from GT path)")
     p.add_argument(
         "--only-predicted",
         action="store_true",
@@ -60,9 +68,9 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
 
     lexicon = load_lexicon(args.lexicon) if args.lexicon else None
-    report, arrays = score(args.gt, args.pred, lexicon, only_predicted=args.only_predicted)
+    report, arrays = score(args.gt, args.pred, lexicon, only_predicted=args.only_predicted, profile=args.profile)
     if args.compare:
-        report_b, arrays_b = score(args.gt, args.compare, lexicon, only_predicted=args.only_predicted)
+        report_b, arrays_b = score(args.gt, args.compare, lexicon, only_predicted=args.only_predicted, profile=args.profile)
         report["compare"] = {"pred": str(args.compare), "report": report_b}
         for name in ("raw", "normalized"):
             a, b = arrays[name], arrays_b[name]
@@ -73,10 +81,11 @@ def main(argv: list[str] | None = None) -> None:
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text + "\n", encoding="utf-8")
-    for name in ("raw", "normalized"):
-        r = report[name]
+    print(f"profile: {report['profile']}  (each level includes the ones above)")
+    for name in LEVELS:
+        r = report["levels"][name]
         print(
-            f"{name:>10}: CER {100 * r['cer']:.2f}% [{100 * r['cer_ci'][0]:.2f}, {100 * r['cer_ci'][1]:.2f}]"
+            f"{name:>12}: CER {100 * r['cer']:.2f}% [{100 * r['cer_ci'][0]:.2f}, {100 * r['cer_ci'][1]:.2f}]"
             f"  WER {100 * r['wer']:.2f}% [{100 * r['wer_ci'][0]:.2f}, {100 * r['wer_ci'][1]:.2f}]"
             f"  ({r['n_lines']} lines, {report['missing']} missing)"
         )

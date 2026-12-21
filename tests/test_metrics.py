@@ -84,3 +84,22 @@ def test_error_typology():
     counts, _, n = typology(["le d° Jean dort"], ["le dito Jeanne dort bien"])
     assert n == 4
     assert counts == {"abbrev_expanded": 1, "proper_noun": 1, "insertion": 1}
+
+
+def test_normalization_levels():
+    from htr_distill.normalize import LEVELS, normalizer
+
+    popp = lambda lvl, t: normalizer(lvl, "popp")(t)
+    assert popp("raw", "d°  Jean ?18377") == "d° Jean ?18377"
+    assert popp("conventions", "d° Jean ?18377") == '" Jean 18377'
+    assert popp("conventions", "'' Jean Roblot!18377") == '" Jean Roblot 18377'
+    assert popp("conventions", "do Jean") == popp("conventions", "d° Jean")
+    rimes = lambda lvl, t: normalizer(lvl, "rimes")(t)
+    assert rimes("unicode", "l\u2019assurance \u00ab ok \u00bb") == "l'assurance \" ok \""
+    assert rimes("conventions", "par ¤{conséquence/conséquent¤{, je") == "par conséquence, je"
+    assert rimes("conventions", "¤Ayant¤ marché") == "Ayant marché"
+    assert rimes("accents", "L'Été, déjà !") == "l ete deja"
+    # levels are cumulative and idempotent
+    for lvl in LEVELS:
+        f = normalizer(lvl, "popp")
+        assert f(f("d° Héloïse ?12")) == f("d° Héloïse ?12")
