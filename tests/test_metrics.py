@@ -84,3 +84,25 @@ def test_error_typology():
     counts, _, n = typology(["le d° Jean dort"], ["le dito Jeanne dort bien"])
     assert n == 4
     assert counts == {"abbrev_expanded": 1, "proper_noun": 1, "insertion": 1}
+
+
+def test_normalization_ladder():
+    from htr_distill.normalize import Level, ladder
+
+    assert Level("typo")("Gambetta , 57000 l’ assurance «oui»") == "Gambetta, 57000 l'assurance \"oui\""
+    assert Level("nocase")("METZ") == "metz"
+    assert Level("nopunct")("ch. P.") == "ch p"
+    assert Level("noaccent")("Nièvre") == "nievre"
+    popp = Level("raw", "popp")
+    assert popp("do Jean") == "do Jean"  # raw ignores conventions
+    assert Level("typo", "popp")("do Jean") == Level("typo", "popp")("d° Jean") == "d° Jean"
+    assert Level("typo", "popp")("Dorothée") == "Dorothée"
+    assert [n for n, _ in ladder()] == ["raw", "typo", "nocase", "nopunct", "noaccent"]
+    # each level is at least as lenient as the previous one on this pair
+    from htr_distill.metrics import evaluate
+
+    ref, hyp = ["d° Jeannine 17 P f"], ["do Jeannine 17 P. F"]
+    cers = [evaluate(ref, hyp, normalizer=n, n_boot=10)[0].cer for _, n in ladder("popp")]
+    assert cers == sorted(cers, reverse=True) and cers[-1] == 0
+    # POPP doubt marks stay separate words
+    assert Level("typo")("D R ?18377") == "D R ?18377"

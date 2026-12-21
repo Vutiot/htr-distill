@@ -7,6 +7,12 @@ than it is.
 
     python -m htr_distill.evaluate data/rimes/test/gt.jsonl results/rimes_test/pylaia.jsonl
     python -m htr_distill.evaluate GT PRED_A --compare PRED_B
+    python -m htr_distill.evaluate data/popp/test/gt.jsonl PRED --conventions popp
+
+Besides ``raw`` and ``normalized`` the report holds ``levels``: CER/WER along the
+normalisation ladder of :mod:`htr_distill.normalize` (raw, typo, nocase, nopunct,
+noaccent), so the share of the error due to typography, case, punctuation, accents or
+dataset conventions can be read off directly.
 """
 
 from __future__ import annotations
@@ -17,6 +23,7 @@ from pathlib import Path
 
 from .data import read_gt, read_jsonl
 from .metrics import Normalizer, evaluate, load_lexicon, paired_bootstrap, raw
+from .normalize import CONVENTIONS, ladder
 
 
 def load_pairs(
@@ -35,6 +42,7 @@ def score(
     lexicon: set[str] | None = None,
     n_boot: int = 2000,
     only_predicted: bool = False,
+    conventions: str = "none",
 ):
     ids, refs, hyps, missing = load_pairs(gt_path, pred_path, only_predicted)
     out = {"gt": str(gt_path), "pred": str(pred_path), "missing": missing}
@@ -42,6 +50,11 @@ def score(
     for name, norm in (("raw", raw), ("normalized", Normalizer())):
         rep, arrays[name] = evaluate(refs, hyps, normalizer=norm, lexicon=lexicon, n_boot=n_boot)
         out[name] = rep.as_dict()
+    out["conventions"] = conventions
+    out["levels"] = {}
+    for name, norm in ladder(conventions):
+        rep, _ = evaluate(refs, hyps, normalizer=norm, lexicon=lexicon, n_boot=n_boot)
+        out["levels"][name] = rep.as_dict()
     return out, arrays
 
 
@@ -57,12 +70,18 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="score only the lines present in PRED (for subset runs); by default missing lines count as empty",
     )
+    p.add_argument(
+        "--conventions",
+        default="none",
+        choices=tuple(CONVENTIONS),
+        help="dataset conventions neutralised in the ladder levels (e.g. popp: d° = do = dito)",
+    )
     args = p.parse_args(argv)
 
     lexicon = load_lexicon(args.lexicon) if args.lexicon else None
-    report, arrays = score(args.gt, args.pred, lexicon, only_predicted=args.only_predicted)
+    report, arrays = score(args.gt, args.pred, lexicon, only_predicted=args.only_predicted, conventions=args.conventions)
     if args.compare:
-        report_b, arrays_b = score(args.gt, args.compare, lexicon, only_predicted=args.only_predicted)
+        report_b, arrays_b = score(args.gt, args.compare, lexicon, only_predicted=args.only_predicted, conventions=args.conventions)
         report["compare"] = {"pred": str(args.compare), "report": report_b}
         for name in ("raw", "normalized"):
             a, b = arrays[name], arrays_b[name]
@@ -80,6 +99,10 @@ def main(argv: list[str] | None = None) -> None:
             f"  WER {100 * r['wer']:.2f}% [{100 * r['wer_ci'][0]:.2f}, {100 * r['wer_ci'][1]:.2f}]"
             f"  ({r['n_lines']} lines, {report['missing']} missing)"
         )
+    conv = "" if args.conventions == "none" else f", conventions={args.conventions}"
+    print(f"ladder{conv}: " + "  ".join(
+        f"{name} {100 * r['cer']:.2f}/{100 * r['wer']:.2f}" for name, r in report["levels"].items()
+    ) + "  (CER/WER %)")
     if args.compare:
         d = report["compare"]["raw_cer_diff"]
         print(f"CER A-B: {100 * d['diff']:+.2f} pts [{100 * d['ci_low']:+.2f}, {100 * d['ci_high']:+.2f}], p={d['p_value']:.3f}")
