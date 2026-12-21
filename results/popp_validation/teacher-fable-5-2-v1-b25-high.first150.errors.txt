@@ -1,0 +1,10 @@
+150 lines, 1202 reference words, 499 word errors (WER 41.51%)
+            case:    37 ( 7.4% of errors)  'seine'->'Seine' x5, 'Chef'->'chef' x3, 'C'->'c' x2, 'marguerite'->'Marguerite' x2, 'morbihan'->'Morbihan'
+          accent:    10 ( 2.0% of errors)  'Françoise'->'francoise', 'Frederic'->'Frédéric', 'Rhone'->'Rhône', 'Francoïs'->'François', 'Josephine'->'Joséphine'
+           punct:   179 (35.9% of errors)  'ch'->'ch.' x34, 'P'->'P.' x18, 'M'->'M.' x16, 'S'->'S.' x12, 'C'->'C.' x10
+ abbrev_expanded:    16 ( 3.2% of errors)  'F'->'Fs' x9, 'E'->'Ep', 'Rec'->'Recr', 'He'->'Hte', 'N'->'No'
+     proper_noun:    27 ( 5.4% of errors)  'Négociant'->'P88', 'P!18374'->'374', 'Baroch'->'Baroche', 'Chef'->'-', 'E!18377'->'E'
+       other_sub:   164 (32.9% of errors)  'O'->'ch.' x3, 'C'->'e' x3, 'M'->'ép.' x2, '18377'->'18311' x2, '132'->'9-132' x2
+       insertion:    18 ( 3.6% of errors)  ''->'-' x2, ''->'ch.' x2, ''->'P.' x2, ''->'O.', ''->'Meuse'
+        deletion:    48 ( 9.6% of errors)  'o'->'' x4, 'ch'->'' x4, 'd'->'' x2, '18'->'' x2, '9'->'' x2
+numbers: 75.1% of 261 read exactly, 5-digit 50.0% of 92, digit CER 16.35%, 18 extra

@@ -123,6 +123,25 @@ time per line, without parallelism.
 
 These are single runs and many comparisons: only the differences well beyond the noise count.
 
+### Claude Fable 5.2 instead of Opus 5.5
+
+`claude-fable-5-2`, same 150 validation lines, prompt v1, 25 lines per call.
+
+| Effort | CER raw | CER typo | CER nopunct | numbers | 5-digit | digit CER | s/line | output tokens/line | API $ / 150 lines |
+|---|---|---|---|---|---|---|---|---|---|
+| default | 13.29 | 9.73 | 7.73 | 75.5 % | 53.3 % | 16.56 | 1.0 | 116 | 10.14 |
+| low | 13.00 | 9.55 | 7.71 | 75.5 % | 52.2 % | 16.14 | 1.0 | 116 | 10.21 |
+| medium | 13.75 | 10.33 | 8.12 | 74.3 % | 46.7 % | 17.51 | 1.0 | 116 | 10.17 |
+| high | 12.91 | 9.33 | 7.55 | 75.1 % | 50.0 % | 16.35 | 1.5 | 171 | 10.50 |
+| xhigh | 13.17 | 9.53 | 7.73 | 74.7 % | 48.9 % | 16.67 | 1.8 | 198 | 10.71 |
+| max | 13.33 | 9.82 | 8.24 | 73.2 % | 41.3 % | 20.15 | 22.0 | 2,055 | 27.09 |
+
+Fable 5.2 is worse than Opus 5.5 at every effort level: raw CER +1.6 to +2.4 points, nopunct CER +1.7
+to +3.0, every paired interval excluding zero (default: raw +2.2 [+1.1, +3.5], nopunct +2.1 [+1.0, +3.4]).
+It is weaker on words as well as on numbers, costs about twice as much, and max effort does not
+help it (nopunct +0.5 [-0.6, +1.6] against its own default). At max, 2 of the 6 calls hit the 900 s timeout and were
+retried; the time and cost above leave out the failed attempts. Measured on POPP only, not on RIMES.
+
 **Recommendation**: freeze `claude-opus-5-5`, prompt v1, 25 lines per call, default effort, which is what
 the test sets above were annotated with. Use max only if the new collection is made of tables whose
 numbers matter: for 5,000 lines, about 20 h of call time instead of 1 h 10 (divided by `--jobs`), and
