@@ -1,0 +1,9 @@
+479 lines, 3569 reference words, 3551 word errors (WER 99.50%)
+            case:    39 ( 1.1% of errors)  'ch'->'Ch' x8, 'Ch'->'ch' x6, 'andré'->'André' x2, 'agathe'->'Agathe' x2, 'Comptable'->'comptable'
+          accent:     8 ( 0.2% of errors)  'Levière'->'Lévière', 'Stephanie'->'Stéphanie', 'électricien'->'electricien', 'Ingénieur'->'Ingenieur', 'Etienne'->'Étienne'
+           punct:   135 ( 3.8% of errors)  'P'->'P.' x14, 'ch'->'ch.' x10, 'm'->'m.' x9, 'M'->'M.' x7, 'Ch'->'Ch.' x7
+ abbrev_expanded:    40 ( 1.1% of errors)  'd°'->'de' x7, 'S'->'St' x2, 'd°'->"d'assurance", 'L'->'la', 'Emp'->'Eaux'
+     proper_noun:   378 (10.6% of errors)  'Inf'->'-' x3, 'Indre'->'Andre' x2, 'Odette'->'-' x2, 'Institutrice'->'-' x2, 'Seine'->'-' x2
+       other_sub:  1602 (45.1% of errors)  'ch'->'-' x34, 'P'->'-' x25, 'd°'->'-' x21, 'd°'->'2°' x16, 'f'->'-' x10
+       insertion:  1026 (28.9% of errors)  ''->'-' x417, ''->'01' x78, ''->'0' x54, ''->'00' x50, ''->'0.' x44
+        deletion:   323 ( 9.1% of errors)  'P'->'' x18, 'd°'->'' x16, 'M'->'' x13, 'F'->'' x9, 'E'->'' x8

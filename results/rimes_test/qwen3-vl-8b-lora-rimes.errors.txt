@@ -1,0 +1,9 @@
+778 lines, 5639 reference words, 310 word errors (WER 5.50%)
+            case:    25 ( 8.1% of errors)  'Je'->'je' x5, 'Madame,'->'madame,' x2, 'Ce'->'ce', 'ma'->'Ma', 'me'->'Me'
+          accent:    24 ( 7.7% of errors)  'réglement'->'règlement' x2, 'dégats'->'degats' x2, 'commandé.'->'commande.', 'remerçiant'->'remerciant', 'priorités'->'priorites'
+           punct:    36 (11.6% of errors)  'vous'->'vous.' x2, 'Cordialement.'->'Cordialement,' x2, 'port.'->'port', 'ailleurs'->'ailleurs.', 'nouvelles'->'nouvelles,'
+ abbrev_expanded:     3 ( 1.0% of errors)  'ces'->'Comptant', 'par'->'pour', 'ma'->'mes'
+     proper_noun:    12 ( 3.9% of errors)  'DPUET36,'->'DPUE736,', 'Suifs.'->'Liufs.', 'AIRZUS'->'Airbus', 'Pouvez-vous'->'Pouverz-vous', 'VGPQN28.'->'28'
+       other_sub:   130 (41.9% of errors)  "l'intérêt"->'interêt' x3, 'me'->'ne', ':'->'garanti.', ','->'nécessaire,', 'arrivé.'->'arriver.'
+       insertion:    36 (11.6% of errors)  ''->'de' x4, ''->"l'" x3, ''->'mes' x2, ''->'Je' x2, ''->'vous' x2
+        deletion:    44 (14.2% of errors)  '-'->'' x2, 'de'->'' x2, 'mes'->'' x2, 'Je'->'' x2, 'vous'->'' x2

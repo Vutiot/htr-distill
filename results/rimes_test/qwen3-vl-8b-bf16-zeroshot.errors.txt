@@ -1,0 +1,9 @@
+778 lines, 5639 reference words, 708 word errors (WER 12.56%)
+            case:    58 ( 8.2% of errors)  'Je'->'je' x18, "J'ai"->"j'ai" x2, 'Les'->'les' x2, 'En'->'en' x2, 'mes'->'Mes' x2
+          accent:    47 ( 6.6% of errors)  'Sincères'->'Sinceres' x2, 'Fevrier'->'Février' x2, 'réglement'->'règlement' x2, 'société,'->'societe,', "l'expédition"->"l'expedition"
+           punct:    47 ( 6.6% of errors)  'vite.'->'vite-' x2, 'distinguées.'->'distinguées' x2, 'Madame,'->'Madame' x2, 'salutations.'->'salutations' x2, 'port.'->'port'
+ abbrev_expanded:     4 ( 0.6% of errors)  'ma'->'miz', 'Où'->'Oui', 'ces'->'Comptant', 'ma'->'mes'
+     proper_noun:    21 ( 3.0% of errors)  'DPUET36,'->'DPUE736,', 'Gambetta,'->',', 'XQPCH09.'->'XQPCN09.', 'MATEI'->'HATEI', 'Suifs.'->'Livres.'
+       other_sub:   371 (52.4% of errors)  'ne'->'me' x5, 'pour'->'par' x3, 'du'->'de' x2, 'votre'->'notre' x2, 'de'->'du' x2
+       insertion:    88 (12.4% of errors)  ''->'de' x7, ''->'vous' x3, ''->'distinguées' x2, ''->'-' x2, ''->'me' x2
+        deletion:    72 (10.2% of errors)  ':'->'' x4, 'prie'->'' x3, 'suivant'->'' x2, "d'"->'' x2, 'de'->'' x2
