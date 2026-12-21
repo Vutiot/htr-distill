@@ -14,7 +14,7 @@ transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
 | Step | State |
 |---|---|
 | 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done and smoke-tested (2B, CPU), 8B GPU runs to do |
-| 2. Calibrate the teacher (Claude, `claude -p`) | to do |
+| 2. Calibrate the teacher (Claude, `claude -p`) | annotation script and error typology ready; runs to do (see [docs/runbook.md](docs/runbook.md)) |
 | 3. Choose and segment a new unannotated fonds | to do |
 | 4. Distillation curve (200 / 1,000 / 5,000 lines) | to do |
 
@@ -56,11 +56,11 @@ Raw predictions and metric reports are in [`results/`](results/). Files named
 ## Layout
 
 ```
-src/htr_distill/   data.py (download/export Teklia datasets), metrics.py, evaluate.py
-scripts/           pylaia_predict.py, vlm_predict.py, get_pylaia_rimes.sh
+src/htr_distill/   data.py (download/export Teklia datasets), metrics.py, evaluate.py, errors.py
+scripts/           teacher_annotate.py, pylaia_train.py, pylaia_predict.py, vlm_predict.py, get_pylaia_rimes.sh
 envs/              environment notes (PyLaia needs its own Python 3.10 env)
 results/<set>/     <model>.jsonl predictions and <model>.metrics.json reports
-docs/              literature check, notes
+docs/              runbook (teacher and GPU runs), literature check
 tests/             metric tests (pytest)
 ```
 

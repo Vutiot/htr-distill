@@ -6,7 +6,8 @@ appended as soon as it is produced, so an interrupted run on a rented GPU loses 
     python scripts/vlm_predict.py --model Qwen/Qwen3-VL-8B-Instruct \
         --split-dir data/rimes/test --out results/rimes_test/qwen3-vl-8b-zeroshot.jsonl
 
-Turing GPUs (Quadro RTX 5000) have no bf16: pass ``--dtype float16`` there.
+Turing GPUs (Quadro RTX 5000, 16 GB) have no bf16 and cannot hold an 8B model in fp16:
+pass ``--dtype float16 --load-in-4bit`` there. On a 24 GB RTX 4090, bf16 fits.
 """
 
 from __future__ import annotations
@@ -47,6 +48,11 @@ def main() -> None:
     p.add_argument("--max-new-tokens", type=int, default=160)
     p.add_argument("--dtype", default="auto", choices=["auto", "bfloat16", "float16", "float32"])
     p.add_argument("--prompt", default=PROMPT)
+    p.add_argument(
+        "--load-in-4bit",
+        action="store_true",
+        help="NF4 quantisation (bitsandbytes): an 8B model in fp16 does not fit in 16 GB",
+    )
     args = p.parse_args()
 
     gt = [json.loads(l) for l in open(args.split_dir / "gt.jsonl", encoding="utf-8") if l.strip()]
@@ -61,7 +67,15 @@ def main() -> None:
         return
 
     dtype = "auto" if args.dtype == "auto" else getattr(torch, args.dtype)
-    model = AutoModelForImageTextToText.from_pretrained(args.model, dtype=dtype, device_map="auto")
+    kwargs = {}
+    if args.load_in_4bit:
+        from transformers import BitsAndBytesConfig
+
+        compute = torch.float16 if args.dtype in ("auto", "float16") else getattr(torch, args.dtype)
+        kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=compute, bnb_4bit_use_double_quant=True
+        )
+    model = AutoModelForImageTextToText.from_pretrained(args.model, dtype=dtype, device_map="auto", **kwargs)
     if args.adapter:
         from peft import PeftModel
 

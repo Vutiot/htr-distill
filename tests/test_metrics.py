@@ -70,3 +70,17 @@ def test_paired_bootstrap_detects_difference():
     assert res["diff"] > 0 and res["ci_low"] > 0 and res["p_value"] < 0.01
     same = paired_bootstrap(a, a, den, n_boot=200)
     assert same["diff"] == 0 and same["p_value"] == 1.0
+
+
+def test_error_typology():
+    from htr_distill.errors import classify, typology
+
+    assert classify("Paris", "paris", 1) == "case"
+    assert classify("deja", "déjà", 1) == "accent"
+    assert classify("METZ,", "METZ", 1) == "punct"
+    assert classify("d°", "dito", 0) == "abbrev_expanded"
+    assert classify("Decroix", "Delacroix", 1) == "proper_noun"
+    assert classify("chaf", "chien", 1, {"chien"}) == "modernised"
+    counts, _, n = typology(["le d° Jean dort"], ["le dito Jeanne dort bien"])
+    assert n == 4
+    assert counts == {"abbrev_expanded": 1, "proper_noun": 1, "insertion": 1}
