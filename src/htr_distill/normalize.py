@@ -14,7 +14,9 @@ levels is the share of the error that step explains:
 
 Dataset conventions (``--conventions popp``) are applied on both sides from ``typo`` on:
 for the POPP census tables the ditto forms (``d°``, ``do``, ``dito``, ``idem``, ``"``) are
-mapped to one token, so writing ``do`` for ``d°`` is not an error. ``?`` doubt marks and
+mapped to one token, so writing ``do`` for ``d°`` is not an error. For RIMES
+(``--conventions rimes``) the ``¤`` / ``¤{written/correct`` markers are removed and the
+written form is kept. ``typo`` also folds ligatures (``œ`` = ``oe``) and superscript digits. ``?`` doubt marks and
 the missing abbreviation dots (``ch`` vs ``ch.``) are already neutralised by ``nopunct``.
 
     python -m htr_distill.normalize --level nopunct --conventions popp results/popp_test/x.jsonl
@@ -43,17 +45,26 @@ _TYPO_MAP = str.maketrans(
         "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-",
         " ": " ", " ": " ", " ": " ", " ": " ", " ": " ",
         "​": "", "﻿": "",
+        "œ": "oe", "Œ": "OE", "æ": "ae", "Æ": "AE",
+        "²": "2", "³": "3", "¹": "1", "〃": '"',
     }
 )
 # Spaces before closing punctuation and after opening punctuation / apostrophes. Not
 # before ? and !: POPP uses a leading "?" as a doubt mark on numbers ("D R ?18377").
 _SPACE_BEFORE = re.compile(r"\s+([,.;:)\]}%])")
-_SPACE_AFTER = re.compile(r"([(\[{'])\s+")
+# A doubled apostrophe ('') is a ditto mark in POPP, not an elision: keep its space.
+_SPACE_AFTER = re.compile(r"([(\[{]|(?<!')'(?!'))\s+")
 
 CONVENTIONS: dict[str, tuple[tuple[str, str], ...]] = {
     "none": (),
     # regex -> replacement, applied with word boundaries that tolerate ° and "
-    "popp": ((r'd°|do|dito|ditto|idem|"', "d°"),),
+    "popp": ((r"d°|do|dito|ditto|idem|\"|''", "d°"),),
+    "rimes": (),
+}
+# Markers removed before the word-level conventions, without word boundaries. RIMES flags
+# odd or misspelt words as ``¤word¤`` or ``¤{written/correct``: keep the written form.
+_MARKERS: dict[str, tuple[tuple[str, str], ...]] = {
+    "rimes": ((r"¤?\{([^/{}¤\s]*)/[^{}¤\s]*¤?\{?", r"\1"), (r"[¤{}]", "")),
 }
 
 
@@ -65,6 +76,8 @@ def typography(text: str) -> str:
 
 
 def apply_conventions(text: str, name: str) -> str:
+    for pattern, repl in _MARKERS.get(name, ()):
+        text = re.sub(pattern, repl, text)
     for pattern, repl in CONVENTIONS[name]:
         text = re.sub(rf"(?<![\w°])(?:{pattern})(?![\w°])", repl, text, flags=re.IGNORECASE)
     return text

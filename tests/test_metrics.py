@@ -106,3 +106,13 @@ def test_normalization_ladder():
     assert cers == sorted(cers, reverse=True) and cers[-1] == 0
     # POPP doubt marks stay separate words
     assert Level("typo")("D R ?18377") == "D R ?18377"
+
+
+def test_rimes_conventions_and_ligatures():
+    from htr_distill.normalize import Level
+
+    t = Level("typo", "rimes")
+    assert t("par ¤{conséquence/conséquent¤{, je") == "par conséquence, je"
+    assert t("¤Ayant¤ marché") == "Ayant marché"
+    assert t("cœur") == "coeur"
+    assert Level("typo", "popp")("'' Madeleine") == Level("typo", "popp")("d° Madeleine")
