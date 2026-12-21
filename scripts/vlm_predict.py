@@ -104,6 +104,8 @@ def main() -> None:
             fh.flush()
             n = b + len(ids)
             print(f"{n}/{len(todo)} lines, {1000 * (time.time() - t0) / n:.0f} ms/line", flush=True)
+    if torch.cuda.is_available():
+        print(f"peak GPU memory: {torch.cuda.max_memory_reserved() / 2**30:.1f} GiB reserved")
 
 
 if __name__ == "__main__":
