@@ -1,0 +1,9 @@
+500 lines, 3549 reference words, 2042 word errors (WER 57.54%)
+            case:    84 ( 4.1% of errors)  'Conseil'->'conseil' x5, 'de'->'De' x4, 'le'->'Le' x3, 'ville'->'Ville' x2, 'La'->'la' x2
+          accent:    49 ( 2.4% of errors)  'à'->'a' x7, 'Général,'->'Géneral,', 'loué'->'loue', 'réduire'->'reduire', 'Egalement'->'également'
+           punct:    80 ( 3.9% of errors)  '"Les'->'Les' x2, 'Ville,'->'ville', 'juillet'->'juillet.', 'greffier'->'greffier,', '1883'->'1883.'
+ abbrev_expanded:    29 ( 1.4% of errors)  'par'->'pour' x4, 'M.'->'Mr.' x4, 'le'->'les' x3, 'M.'->'Mr' x3, 'du'->'des'
+     proper_noun:   202 ( 9.9% of errors)  'Monsieur'->'M.' x10, 'Monsieur'->'Mr' x3, 'Monsieur'->'Mr.' x2, 'Rejet'->'sujet', 'Belfort,'->'Colle'
+       other_sub:   974 (47.7% of errors)  'sa'->'la' x7, 'le'->'la' x5, 'Le'->'de' x5, 'Vu'->'sur' x4, 'de'->'du' x4
+       insertion:   386 (18.9% of errors)  ''->'M.' x77, ''->'Carle,' x42, ''->'vouloir' x36, ''->'Géneral,' x27, ''->'-' x8
+        deletion:   238 (11.7% of errors)  'de'->'' x14, 'la'->'' x9, '-'->'' x8, 'et'->'' x6, ':'->'' x6

@@ -40,3 +40,19 @@ image among those with the same width. The gain does not come from them: CER on 
 
 Validation on the fixed 300-line subset levels off from step 1,600-2,000 (2.7-3.0 %, noise
 included): 1.5 epochs would probably do nearly as well.
+
+## RIMES adapter out of domain (POPP, Belfort): no transfer
+
+Same adapter and settings as above, no training on these sets.
+
+| Set | Lines | CER raw zero-shot -> LoRA | CER normalised zero-shot -> LoRA | Median line CER | Looping lines | CER without looping lines | ms/line |
+|---|---|---|---|---|---|---|---|
+| POPP test | 479 | 55.62 % -> 56.36 % | 28.25 % -> 45.03 % | 37.0 % -> 41.7 % | 12 -> 16 | 36.6 % -> 41.4 % | 581 |
+| Belfort test, first 500 | 500 | 33.78 % -> 46.83 % | 30.95 % -> 40.75 % | 24.6 % -> 28.7 % | 7 -> 18 | 27.9 % -> 29.3 % | 591 |
+
+Paired bootstrap LoRA - zero-shot, raw CER: POPP +0.74 points [-12.04, +12.92] (not
+significant), Belfort +13.05 points [+3.85, +23.07]. Looping lines are outputs longer than
+twice the reference plus 20 characters; each model is scored without its own looping lines,
+so those two columns are not over exactly the same lines. On POPP the normalised CER rises
+more than the raw one because the adapter loops on digits (`000...`), which normalisation
+keeps, while the zero-shot model loops on dashes, which it strips.
