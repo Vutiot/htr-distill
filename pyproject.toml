@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htr-distill"
+version = "0.1.0"
+description = "Distilling a frontier model's handwriting transcriptions into a small offline model: small VLM vs PyLaia on unannotated French archives."
+readme = "README.md"
+license = { text = "MIT" }
+# The package itself (data, metrics, evaluation) must also import in the PyLaia
+# environment, which is pinned to Python 3.10.
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyarrow", "pillow"]
+
+[project.optional-dependencies]
+vlm = ["torch", "transformers>=4.57", "accelerate", "qwen-vl-utils"]
+train = ["unsloth", "trl", "peft", "datasets"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
