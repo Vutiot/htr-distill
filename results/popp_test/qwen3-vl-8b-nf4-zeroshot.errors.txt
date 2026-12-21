@@ -1,0 +1,9 @@
+479 lines, 3569 reference words, 6141 word errors (WER 172.07%)
+            case:    23 ( 0.4% of errors)  'M'->'m' x3, 'Lot'->'lot', 'Jura'->'jura', 'Chambre'->'chambre', 'ch'->'Ch'
+          accent:    13 ( 0.2% of errors)  'Darquié'->'Darquie', 'Dufossé'->'Dufosse', 'Eloi'->'Éloi', 'Eugénie'->'Eugenie', 'a'->'à'
+           punct:   249 ( 4.1% of errors)  'ch'->'ch.' x33, 'P'->'P.' x24, 'm'->'m.' x15, 'M'->'M.' x13, '16352'->'16.352' x11
+ abbrev_expanded:    38 ( 0.6% of errors)  'd°'->'de' x3, 'd°'->'do' x2, 'd'->'de' x2, 'E'->'Etampes', 'd°'->'d²-'
+     proper_noun:   419 ( 6.8% of errors)  'Emp'->'ch.' x3, 'Inf'->'-' x3, 'Nord'->'-' x2, 'Marie'->'Mari' x2, 'Italienne'->'-' x2
+       other_sub:  1580 (25.7% of errors)  'ch'->'-' x26, 'd°'->'-' x18, 'P'->'-' x16, 'd°'->'2°' x14, 'F'->'-' x13
+       insertion:  3568 (58.1% of errors)  ''->'-' x3134, ''->'k.' x68, ''->'/' x26, ''->'x' x15, ''->'—' x14
+        deletion:   251 ( 4.1% of errors)  'P'->'' x11, 'E'->'' x10, 'ch'->'' x10, 'M'->'' x10, 'Ch'->'' x7

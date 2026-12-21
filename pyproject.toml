@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy", "pyarrow", "pillow"]
 
 [project.optional-dependencies]
-vlm = ["torch", "transformers>=4.57", "accelerate", "bitsandbytes", "peft"]
+vlm = ["torch", "torchvision", "transformers>=4.57", "accelerate", "bitsandbytes", "peft"]
 train = ["unsloth", "trl", "peft", "datasets"]
 dev = ["pytest"]
 

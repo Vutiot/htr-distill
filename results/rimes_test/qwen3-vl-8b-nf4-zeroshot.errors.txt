@@ -1,0 +1,9 @@
+778 lines, 5639 reference words, 769 word errors (WER 13.64%)
+            case:    55 ( 7.2% of errors)  'Je'->'je' x18, "J'ai"->"j'ai" x2, 'Les'->'les' x2, 'En'->'en' x2, 'La'->'la' x2
+          accent:    37 ( 4.8% of errors)  'distingués.'->'distingues.' x2, 'necessaire'->'nécessaire' x2, 'réglement'->'règlement' x2, 'entraine'->'entraîne', 'remerçiant'->'remerciant'
+           punct:    35 ( 4.6% of errors)  'vite.'->'vite-' x2, 'salutations.'->'salutations' x2, 'port.'->'port', 'nouvelles'->'nouvelles,', 'pro-'->'pro.'
+ abbrev_expanded:     4 ( 0.5% of errors)  'ma'->'maz', 'ces'->'Comptant', 'je'->'jene', 'ma'->'mes'
+     proper_noun:    30 ( 3.9% of errors)  'DPUET36,'->'DPUE736,', 'Gambetta,'->',', 'XQPCH09.'->'XQPCSNO9.', 'Monsieur,'->'Ponsicur,', 'MATEI'->'HATEI'
+       other_sub:   451 (58.6% of errors)  'ne'->'me' x5, 'vous'->'vais' x3, 'pour'->'par' x3, 'du'->'de' x2, 'le'->'de' x2
+       insertion:    71 ( 9.2% of errors)  ''->'de' x5, ''->'vous' x3, ''->'en' x3, ''->'me' x2, ''->'mes' x2
+        deletion:    86 (11.2% of errors)  ':'->'' x5, 'Monsieur,'->'' x4, 'prie'->'' x3, 'suivant'->'' x2, 'car'->'' x2
