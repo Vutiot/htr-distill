@@ -7,3 +7,4 @@
        other_sub:    90 (31.0% of errors)  ','->"d'aggréer," x2, 'me'->'ne', ':'->'garanti', ','->'nécessaire,', 'avancée'->'avancé'
        insertion:    37 (12.8% of errors)  ''->'de' x4, ''->'distinguées' x2, ''->'mes' x2, ''->'Je' x2, ''->'vous' x2
         deletion:    60 (20.7% of errors)  "d'"->'' x2, 'aggréer'->'' x2, 'de'->'' x2, 'mes'->'' x2, 'Je'->'' x2
+numbers: 99.4% of 156 read exactly, 5-digit 100.0% of 6, digit CER 0.22%, 0 extra

@@ -1,0 +1,10 @@
+150 lines, 1202 reference words, 489 word errors (WER 40.68%)
+            case:    39 ( 8.0% of errors)  'Chef'->'chef' x4, 'm'->'M' x4, 'seine'->'Seine' x3, 'O'->'o' x2, 'C'->'c' x2
+          accent:     6 ( 1.2% of errors)  'Frederic'->'Fréderic', 'patissier'->'pâtissier', 'Francoïs'->'François', 'Commercte'->'Commerçte', 'Leon'->'Léon'
+           punct:   186 (38.0% of errors)  'ch'->'ch.' x35, 'P'->'P.' x24, 'M'->'M.' x16, 'S'->'S.' x11, 'C'->'C.' x11
+ abbrev_expanded:     5 ( 1.0% of errors)  'E'->'Ep.', 'méc'->'mécen', 'Rec'->'Recr', 'P'->'Pau', 'L'->'Le'
+     proper_noun:    23 ( 4.7% of errors)  'P!18374'->'374', 'Baroch'->'375', 'M2!7'->'7', 'Ménagère'->'Ménages', 'Saône'->'He-Saône'
+       other_sub:   146 (29.9% of errors)  'M'->'ép.' x2, 'P'->'S.P' x2, '377'->'18.377' x2, '21399'->'399' x2, '12260'->'260' x2
+       insertion:    64 (13.1% of errors)  ''->'-' x6, ''->'"' x6, ''->'18' x4, ''->'2' x4, ''->'M.' x4
+        deletion:    20 ( 4.1% of errors)  '18'->'' x2, 'Ep'->'' x2, 'd'->'' x2, 'f'->'' x2, 'ch'->'' x2
+numbers: 86.2% of 261 read exactly, 5-digit 76.1% of 92, digit CER 8.54%, 27 extra

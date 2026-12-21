@@ -10,7 +10,7 @@ CER / WER in %, all lines as published. Each level of the ladder adds one lenien
 | Set (conventions) | raw | typo | nocase | nopunct | noaccent |
 |---|---|---|---|---|---|
 | RIMES test, 778 lines (`rimes`) | **1.75 / 5.14** | 1.65 / 4.30 | 1.54 / 3.64 | 1.40 / 2.59 | 1.30 / 2.14 |
-| POPP test, 479 lines (`popp`) | **12.11 / 37.49** | 12.14 / 37.29 | 11.43 / 35.04 | 6.43 / 16.60 | 6.26 / 15.99 |
+| POPP test, 479 lines (`popp`) | **12.11 / 37.49** | 8.95 / 23.35 | 8.25 / 20.35 | 6.43 / 16.60 | 6.26 / 15.99 |
 
 95 % CI of the raw CER: RIMES [1.01, 2.59], POPP [11.29, 12.97]. The 50-line POPP pilot
 (16.56 % raw) was harder than the full set.
@@ -50,17 +50,18 @@ None of these models was trained on POPP. Qwen's figures include repetition loop
 
 ## Error typology
 
-Word errors at the `typo` level: 241 on RIMES (80 of them come from the 9 lines above being
-aligned with the wrong text), 1,330 on POPP. Heuristic categories; the RIMES substitutions
-were read one by one, the POPP ones sampled.
+Word errors at the `typo` level, before the dot rule below: 241 on RIMES (80 of them come
+from the 9 lines above being aligned with the wrong text), 1,330 on POPP. Heuristic categories;
+the RIMES substitutions were read one by one, the POPP ones sampled.
 
-- **Added abbreviation dots**: the main POPP error, 422 (32 %): `P` -> `P.` (80), `ch` ->
-  `ch.` (67), `m` -> `m.`, `Ep` -> `Ep.`. The ground truth omits them. Removing all dots on both
-  sides takes the CER from 12.14 % to 8.84 %. Almost absent on RIMES (7).
-- **Digits**: the real weakness on POPP. Two-digit birth years 417/445 right, five-digit codes
-  only 213/279 (76 %), typically one wrong digit (`22408` -> `22108`, `18377` -> `18317`).
-  Employer codes the ground truth marks with `?` or `!`: 5/55. On RIMES 118/128, and the
-  10 misses are mostly spacing (`84200` / `84 200`).
+- **Abbreviation dots**: the main POPP difference, 422 word errors (32 %): `P` / `P.` (80), `ch` /
+  `ch.` (67), `m` / `m.`, `Ep` / `Ep.`. This is mostly not a teacher error: on the images checked the dots
+  are on the page, and the ground truth never writes any. The `popp` conventions now ignore
+  the dot after a word of 1 to 5 letters from the `typo` level on (raw is untouched), which takes that
+  level from 12.14 % to 8.95 %.
+- **Digits**: the real weakness on POPP. 81.5 % of the 852 numbers are read exactly, but only 68.6 %
+  of the 328 five-digit codes, either with one wrong digit (`22408` -> `22108`) or left out when the code
+  shares its cell with a name. Many are struck through or overlap the next row. On RIMES: 99.4 % of 156.
 - **Proper nouns**: on POPP, rare names and places are read as something else (`Monthey (Suisse)`
   -> `Poubley (Seine)`, `Foug (Suisse)` -> `Lyon (Rhône)`, `Donzy (Vienne)` -> `Donzy (Nièvre)`),
   sometimes a plausible place rather than an unreadable one. At least 66 by the heuristic,
@@ -78,10 +79,51 @@ were read one by one, the POPP ones sampled.
 
 - The teacher beats every baseline on both sets. On RIMES it is near the noise of the labels.
 - On POPP about half of the raw CER is convention (12.1 % -> 6.4 % without case and punctuation).
-  Teacher labels need a fixed convention (dots, dashes) applied by post-processing before
-  training, since the prompt stays as it is.
-- Do not trust its numbers on tables without a check: about one five-digit code in four is wrong.
+  Fix the convention for dots and dashes by post-processing the labels, not through the prompt.
+- Do not trust its numbers on tables without a check: almost one five-digit code in three is wrong or missing.
 - Drop or fix the 9 RIMES lines, and look for the same shift in train and validation.
 
 Cost: 1,207 new lines in under 4 minutes with 5 calls in parallel; API-equivalent $42.2,
 about $35 per 1,000 lines (covered by the subscription).
+
+## Can the teacher do better on POPP? Effort, prompt, batch and image size
+
+First 150 lines of POPP **validation**, so that nothing is tuned on the test set. `numbers`: share of
+the 261 numbers read exactly; `5-digit`: the same for the 92 five-digit codes. Time is the call
+time per line, without parallelism.
+
+| Prompt | Lines per call | Effort | CER raw | CER typo | CER nopunct | numbers | 5-digit | digit CER | s/line | output tokens/line | API $ / 150 lines |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | 25 | default | 11.08 | 7.43 | 5.61 | 82.8 % | 70.7 % | 12.87 | 0.8 | 116 | 5.13 |
+| v1 | 25 | low | 10.97 | 7.48 | 5.56 | 80.8 % | 67.4 % | 13.50 | 0.9 | 116 | 5.13 |
+| v1 | 25 | medium | 11.69 | 8.08 | 6.31 | 80.8 % | 67.4 % | 15.40 | 0.8 | 116 | 5.13 |
+| v1 | 25 | high | 11.28 | 7.72 | 5.89 | 80.8 % | 68.5 % | 13.92 | 0.8 | 116 | 5.13 |
+| v1 | 25 | xhigh | 11.24 | 7.74 | 5.87 | 81.2 % | 67.4 % | 13.71 | 1.4 | 177 | 5.31 |
+| **v1** | 25 | **max** | 10.97 | 7.35 | 5.25 | **86.2 %** | **76.1 %** | **8.54** | 14.4 | 1,677 | 12.32 |
+| v2 | 25 | default | 11.64 | 7.97 | 5.87 | 79.7 % | 64.1 % | 14.14 | 0.9 | 116 | 5.13 |
+| v2 | 25 | low | 11.42 | 7.83 | 6.05 | 81.6 % | 69.6 % | 13.40 | 0.9 | 116 | 5.13 |
+| v2 | 25 | medium | 11.31 | 7.63 | 5.68 | 81.6 % | 66.3 % | 13.82 | 0.9 | 116 | 5.13 |
+| v2 | 25 | high | 11.59 | 7.99 | 6.01 | 82.4 % | 68.5 % | 12.13 | 0.9 | 126 | 5.16 |
+| v2 | 25 | xhigh | 11.04 | 7.57 | 5.57 | 84.3 % | 73.9 % | 10.97 | 2.0 | 237 | 5.49 |
+| v2 | 25 | max | 10.70 | 7.15 | 5.26 | 86.2 % | 76.1 % | 8.65 | 13.8 | 1,593 | 12.67 |
+| v2 | 5 | default | 12.20 | 8.68 | 6.76 | 79.7 % | 65.2 % | 14.35 | 1.3 | 128 | 22.01 |
+| v2, images x2 | 25 | default | 11.48 | 7.90 | 6.01 | 80.8 % | 67.4 % | 13.71 | 0.9 | 124 | 5.61 |
+
+- **Effort changes nothing from low to high**: the output is the transcription alone (116 tokens per
+  line), so the four v1 runs without thinking are repeats and give the noise, 5.6 to 6.3 % nopunct CER.
+  xhigh thinks a little; only max really does.
+- **max helps on digits only.** v1 max minus v1 default, paired bootstrap: digit CER -4.3 points
+  [-8.3, -0.3]; raw CER -0.1 [-1.0, +0.7] and nopunct CER -0.4 [-1.2, +0.5], not significant. Part of the
+  gain is codes the default run leaves out. It also writes more numbers that are not in the ground truth
+  (27 against 13).
+- **The digit-focused prompt (v2) does not help**: raw CER +0.6 points [+0.1, +1.1] against v1 at default
+  effort, no difference at max.
+- 5 lines per call is worse (nopunct CER +0.9 against v2 with 25, one run) and 4 times dearer; images
+  enlarged twice change nothing.
+
+These are single runs and many comparisons: only the differences well beyond the noise count.
+
+**Recommendation**: freeze `claude-opus-5-5`, prompt v1, 25 lines per call, default effort, which is what
+the test sets above were annotated with. Use max only if the new collection is made of tables whose
+numbers matter: for 5,000 lines, about 20 h of call time instead of 1 h 10 (divided by `--jobs`), and
+2.4 times the tokens' price.

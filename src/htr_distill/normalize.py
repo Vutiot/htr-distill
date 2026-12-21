@@ -14,7 +14,9 @@ levels is the share of the error that step explains:
 
 Dataset conventions (``--conventions popp``) are applied on both sides from ``typo`` on:
 for the POPP census tables the ditto forms (``d°``, ``do``, ``dito``, ``idem``, ``"``) are
-mapped to one token, so writing ``do`` for ``d°`` is not an error. For RIMES
+mapped to one token, so writing ``do`` for ``d°`` is not an error, and the dot after a
+short abbreviation is dropped (``ch.`` = ``ch``, ``S.P.`` = ``S P``): the dots are often on the
+page but the ground truth never transcribes them. For RIMES
 (``--conventions rimes``) the ``¤`` / ``¤{written/correct`` markers are removed and the
 written form is kept. ``typo`` also folds ligatures (``œ`` = ``oe``) and superscript digits. ``?`` doubt marks and
 the missing abbreviation dots (``ch`` vs ``ch.``) are already neutralised by ``nopunct``.
@@ -64,6 +66,8 @@ CONVENTIONS: dict[str, tuple[tuple[str, str], ...]] = {
 # Markers removed before the word-level conventions, without word boundaries. RIMES flags
 # odd or misspelt words as ``¤word¤`` or ``¤{written/correct``: keep the written form.
 _MARKERS: dict[str, tuple[tuple[str, str], ...]] = {
+    # The POPP ground truth has no dot at all: drop it after words of 1 to 5 letters.
+    "popp": ((r"(?<![^\W\d_])([^\W\d_]{1,5})\.", r"\1 "),),
     "rimes": ((r"¤?\{([^/{}¤\s]*)/[^{}¤\s]*¤?\{?", r"\1"), (r"[¤{}]", "")),
 }
 
@@ -80,7 +84,7 @@ def apply_conventions(text: str, name: str) -> str:
         text = re.sub(pattern, repl, text)
     for pattern, repl in CONVENTIONS[name]:
         text = re.sub(rf"(?<![\w°])(?:{pattern})(?![\w°])", repl, text, flags=re.IGNORECASE)
-    return text
+    return " ".join(text.split())
 
 
 @dataclass(frozen=True)
