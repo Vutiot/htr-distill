@@ -19,16 +19,24 @@ from .data import read_gt, read_jsonl
 from .metrics import Normalizer, evaluate, load_lexicon, paired_bootstrap, raw
 
 
-def load_pairs(gt_path: Path, pred_path: Path) -> tuple[list[str], list[str], list[str], int]:
+def load_pairs(
+    gt_path: Path, pred_path: Path, only_predicted: bool = False
+) -> tuple[list[str], list[str], list[str], int]:
     gt = read_gt(gt_path)
     preds = {r["id"]: r.get("text") or "" for r in read_jsonl(pred_path)}
-    ids = sorted(gt)
+    ids = sorted(i for i in gt if i in preds) if only_predicted else sorted(gt)
     missing = sum(i not in preds for i in ids)
     return ids, [gt[i] for i in ids], [preds.get(i, "") for i in ids], missing
 
 
-def score(gt_path: Path, pred_path: Path, lexicon: set[str] | None = None, n_boot: int = 2000):
-    ids, refs, hyps, missing = load_pairs(gt_path, pred_path)
+def score(
+    gt_path: Path,
+    pred_path: Path,
+    lexicon: set[str] | None = None,
+    n_boot: int = 2000,
+    only_predicted: bool = False,
+):
+    ids, refs, hyps, missing = load_pairs(gt_path, pred_path, only_predicted)
     out = {"gt": str(gt_path), "pred": str(pred_path), "missing": missing}
     arrays = {}
     for name, norm in (("raw", raw), ("normalized", Normalizer())):
@@ -44,12 +52,17 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--compare", type=Path, help="second predictions file for a paired test")
     p.add_argument("--lexicon", type=Path, help="word list used for the correction rate")
     p.add_argument("--out", type=Path, help="write the JSON report here")
+    p.add_argument(
+        "--only-predicted",
+        action="store_true",
+        help="score only the lines present in PRED (for subset runs); by default missing lines count as empty",
+    )
     args = p.parse_args(argv)
 
     lexicon = load_lexicon(args.lexicon) if args.lexicon else None
-    report, arrays = score(args.gt, args.pred, lexicon)
+    report, arrays = score(args.gt, args.pred, lexicon, only_predicted=args.only_predicted)
     if args.compare:
-        report_b, arrays_b = score(args.gt, args.compare, lexicon)
+        report_b, arrays_b = score(args.gt, args.compare, lexicon, only_predicted=args.only_predicted)
         report["compare"] = {"pred": str(args.compare), "report": report_b}
         for name in ("raw", "normalized"):
             a, b = arrays[name], arrays_b[name]

@@ -13,7 +13,7 @@ transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
 
 | Step | State |
 |---|---|
-| 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done, GPU runs to do |
+| 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done and smoke-tested (2B, CPU), 8B GPU runs to do |
 | 2. Calibrate the teacher (Claude, `claude -p`) | to do |
 | 3. Choose and segment a new unannotated fonds | to do |
 | 4. Distillation curve (200 / 1,000 / 5,000 lines) | to do |
@@ -37,7 +37,21 @@ punctuation; "normalized" lowercases and drops punctuation.
   be trained on the target fonds, which is exactly the distillation setting.
 - CPU latency (4 cores): 64 ms/line greedy, 565 ms/line with the LM.
 
-Raw predictions and metric reports are in [`results/`](results/).
+VLM smoke test on CPU (Qwen3-VL-2B-Instruct, zero-shot, fp32, ~7 s/line), first 50 test lines
+only, compared with PyLaia on the same lines:
+
+| Model | Test set (first 50 lines) | CER raw | WER raw |
+|---|---|---:|---:|
+| pylaia-rimes, no LM | RIMES | 1.45 [0.84, 2.18] | 7.18 |
+| Qwen3-VL-2B zero-shot | RIMES | 4.16 [2.55, 6.08] | 13.37 |
+| pylaia-rimes, no LM | POPP | 95.89 | 100.00 |
+| Qwen3-VL-2B zero-shot | POPP | 38.82 [33.90, 44.04] | 77.17 |
+
+This only checks that the VLM script works; 50 lines is too few to conclude. The 8B runs
+on the full test sets need a GPU.
+
+Raw predictions and metric reports are in [`results/`](results/). Files named
+`*.first50.*` cover the first 50 lines only (score them with `--only-predicted`).
 
 ## Layout
 
