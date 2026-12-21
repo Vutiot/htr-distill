@@ -1,0 +1,9 @@
+500 lines, 3549 reference words, 2356 word errors (WER 66.38%)
+            case:   105 ( 4.5% of errors)  'de'->'De' x6, 'Le'->'le' x4, 'service'->'Service' x4, 'le'->'Le' x3, 'conseil'->'Conseil' x3
+          accent:    44 ( 1.9% of errors)  'à'->'a' x11, 'Dépenses'->'Depenses' x2, "l'Etat"->"l'état", 'entrainera'->'entraînera', 'déclaration'->'Declaration'
+           punct:    69 ( 2.9% of errors)  'M.'->'M' x2, 'M'->'M.' x2, 'nécessaire.'->'nécessaire', 'Ville,'->'ville', 'juillet'->'juillet.'
+ abbrev_expanded:    25 ( 1.1% of errors)  'M.'->'Mr.' x5, 'de'->'doli', 'de'->'dos', 'du'->'des', 'du'->'der'
+     proper_noun:   211 ( 9.0% of errors)  'Monsieur'->'M.' x14, 'Conseil'->'Consul' x2, 'Rejet'->'Noyet', 'Belfort,'->'Celle', 'Commune'->'Commission'
+       other_sub:  1227 (52.1% of errors)  'des'->'de' x6, 'le'->'de' x5, 'le'->'la' x4, 'sa'->'la' x4, 'de'->'и' x4
+       insertion:   413 (17.5% of errors)  ''->'r.' x67, ''->'la' x36, ''->'et' x23, ''->'main,' x20, ''->'de' x18
+        deletion:   262 (11.1% of errors)  'de'->'' x18, '-'->'' x11, 'le'->'' x7, 'du'->'' x7, 'à'->'' x5
