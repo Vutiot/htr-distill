@@ -1,0 +1,9 @@
+778 lines, 5639 reference words, 290 word errors (WER 5.14%)
+            case:    36 (12.4% of errors)  'Je'->'je' x9, 'ma'->'Ma' x2, 'mes'->'Mes' x2, 'Suite'->'suite', "J'ai"->"j'ai"
+          accent:    26 ( 9.0% of errors)  "l'intérêt"->"l'interêt" x2, 'dégats'->'degats' x2, 'publicite'->'publicité', "d'agréer"->"d'agréér", 'esperant'->'ésperant'
+           punct:    31 (10.7% of errors)  'port.'->'port', 'enfant.'->'enfant', 'phonique,'->'-phonique,', 'Carpentras'->'Carpentras.', 'dispositions'->'dispositions.'
+ abbrev_expanded:     4 ( 1.4% of errors)  'Où'->'Oui', 'ces'->'Comptant', 'CD'->'CDs', 'par'->'pour'
+     proper_noun:     6 ( 2.1% of errors)  'AIRZUS'->'AiRBUS', 'PERMETS'->'PERMET', 'XRNSZ08.'->'XRNS208.', 'Nornement.'->'etonnement.', 'CDW'->'010-25-CDW.'
+       other_sub:    90 (31.0% of errors)  ','->"d'aggréer," x2, 'me'->'ne', ':'->'garanti', ','->'nécessaire,', 'avancée'->'avancé'
+       insertion:    37 (12.8% of errors)  ''->'de' x4, ''->'distinguées' x2, ''->'mes' x2, ''->'Je' x2, ''->'vous' x2
+        deletion:    60 (20.7% of errors)  "d'"->'' x2, 'aggréer'->'' x2, 'de'->'' x2, 'mes'->'' x2, 'Je'->'' x2

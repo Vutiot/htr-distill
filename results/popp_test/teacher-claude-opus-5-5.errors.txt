@@ -1,9 +1,9 @@
-50 lines, 381 reference words, 167 word errors (WER 43.83%)
-            case:     5 ( 3.0% of errors)  'Ch'->'ch' x2, 'aisne'->'Aisne', 'Bureau'->'bureau', 'anna'->'Anna'
-          accent:     1 ( 0.6% of errors)  'Nievre'->'Nièvre'
-           punct:    55 (32.9% of errors)  'ch'->'ch.' x13, 'P'->'P.' x12, 'E'->'E.' x5, 'm'->'m.' x4, 'f'->'f.' x2
- abbrev_expanded:     3 ( 1.8% of errors)  'd°'->'do', 'S'->'S.p.', 'E'->'Emp'
-     proper_noun:    17 (10.2% of errors)  'Sre'->'Bses', 'Gne'->'S.Ine', 'Cabet?18352'->'Tabet', 'Menuisier'->'Cuisinier', 'Marielle'->'Marcelle'
-       other_sub:    63 (37.7% of errors)  '22408'->'22108' x2, 'P'->'-' x2, '?18377'->'D.R.', '65'->'69', '14325'->'11335'
-       insertion:     8 ( 4.8% of errors)  ''->'P.' x2, ''->'X', ''->'-1-', ''->'34', ''->'Ensemblier'
-        deletion:    15 ( 9.0% of errors)  'P'->'' x2, 'o'->'' x2, 'D'->'', 'R'->'', 'H'->''
+479 lines, 3569 reference words, 1338 word errors (WER 37.49%)
+            case:    73 ( 5.5% of errors)  'Ch'->'ch' x18, 'o'->'O' x4, 'aisne'->'Aisne' x2, 'anna'->'Anna' x2, 'M'->'m' x2
+          accent:    19 ( 1.4% of errors)  'Neant'->'Néant' x4, 'Nievre'->'Nièvre', 'Correze'->'Corrèze', "d'hotel"->"d'Hôtel", 'Térésa'->'Téresa'
+           punct:   512 (38.3% of errors)  'P'->'P.' x80, 'ch'->'ch.' x67, 'm'->'m.' x29, 'Ep'->'Ep.' x29, 'f'->'f.' x22
+ abbrev_expanded:    32 ( 2.4% of errors)  'd°'->'do' x3, 'd'->'do' x3, 'd°'->'de' x3, 'd°'->'dto' x2, 'S'->'S.P.' x2
+     proper_noun:    99 ( 7.4% of errors)  'Sre'->'Bses', 'Gne'->'S.Ine', 'Cabet?18352'->'Tabet', 'Menuisier'->'Cuisinier', 'Marielle'->'Marcelle'
+       other_sub:   363 (27.1% of errors)  'P'->'S.P' x7, 'P'->'-' x5, 'F'->'-' x5, '0'->'O' x5, 'S'->'ép.' x4
+       insertion:   153 (11.4% of errors)  ''->'-' x75, ''->'s' x15, ''->'"' x11, ''->'P.' x5, ''->'d' x5
+        deletion:    87 ( 6.5% of errors)  'f'->'' x7, 'P'->'' x5, 'o'->'' x5, 'S'->'' x5, '18376'->'' x4
