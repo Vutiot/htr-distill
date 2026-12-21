@@ -1,0 +1,15 @@
+{
+  "n_lines": 150,
+  "error_rate": 0.15967078189300413,
+  "silent_rate": 0.05267489711934156,
+  "flagged_rate": 0.24898621248986214,
+  "flag_precision": 0.4234527687296417,
+  "flag_recall": 0.6701030927835051,
+  "name_error_rate": 0.10112359550561797,
+  "name_silent_rate": 0.0299625468164794,
+  "n_name_words": 267,
+  "lines_flagged": 140,
+  "cer_flagged_lines": 0.06092436974789916,
+  "cer_other_lines": 0.029787234042553193,
+  "cer": 0.05958691281301407
+}

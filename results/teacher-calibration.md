@@ -175,3 +175,7 @@ effort, for twice the API price and about 40 times the call time. Haiku gains no
 the test sets above were annotated with. Use max only if the new collection is made of tables whose
 numbers matter: for 5,000 lines, about 20 h of call time instead of 1 h 10 (divided by `--jobs`), and
 2.4 times the tokens' price.
+
+See also [teacher-doubt.md](teacher-doubt.md) (does the teacher flag its own errors?) and
+[teacher-other-models.md](teacher-other-models.md) (Gemini and Mistral). The second one keeps Gemini 4 Carbon as a
+finalist: compare it with Opus on the verified lines of the new collection before freezing.
