@@ -1,0 +1,9 @@
+500 lines, 3549 reference words, 1989 word errors (WER 56.04%)
+            case:   101 ( 5.1% of errors)  'de'->'De' x6, 'le'->'Le' x4, 'Le'->'le' x4, 'La'->'la' x3, 'conditions'->'Conditions' x2
+          accent:    72 ( 3.6% of errors)  'à'->'a' x16, 'Dépenses'->'Depenses' x2, 'délibération'->'deliberation' x2, 'pâté'->'pate', 'délai'->'delai'
+           punct:    79 ( 4.0% of errors)  'M.'->'M' x2, 'M'->'M.' x2, 'le'->'le.' x2, '1'->'1.', 'nécessaire.'->'nécessaire'
+ abbrev_expanded:    22 ( 1.1% of errors)  'M.'->'Mr.' x2, 'que'->'quai', 'par'->'pour', 'du'->'des', 'que'->"qu'ils"
+     proper_noun:   197 ( 9.9% of errors)  'Monsieur'->'M.' x14, 'Rejet'->'Noyet', 'Belfort,'->'Cible', 'Commune'->'Commission', 'Clairegoutte,'->'allant'
+       other_sub:  1046 (52.6% of errors)  'sa'->'la' x5, 'le'->'de' x4, 'le'->'la' x3, 'des'->'de' x3, 'de'->'du' x3
+       insertion:   273 (13.7% of errors)  ''->'et' x26, ''->'est' x25, ''->'le' x25, ''->'col' x23, ''->'noir,' x23
+        deletion:   199 (10.0% of errors)  '-'->'' x11, 'de'->'' x10, 'le'->'' x5, 'à'->'' x4, 'du'->'' x4
