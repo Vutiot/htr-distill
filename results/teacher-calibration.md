@@ -142,6 +142,35 @@ It is weaker on words as well as on numbers, costs about twice as much, and max 
 help it (nopunct +0.5 [-0.6, +1.6] against its own default). At max, 2 of the 6 calls hit the 900 s timeout and were
 retried; the time and cost above leave out the failed attempts. Measured on POPP only, not on RIMES.
 
+Fable swaps a word for another real word about twice as often as Opus (12.6 against 6.2 words of 4+
+letters per run, mean of the five runs below max; difference [2.2, 11.2]; "real" = present in the POPP
+train text): `Seine` -> `paris`, `bureau` -> `livreur`. It does not add more words. This is only part of the gap:
+about three quarters of its misread words are not real words. Compared on lowercase text without accents.
+
+### Claude Sonnet 5.5 and Haiku 5.5
+
+Same lines, prompt v1, 25 lines per call, no failed call.
+
+| Model | Effort | CER raw | CER typo | CER nopunct | numbers | 5-digit | digit CER | s/line | output tokens/line | API $ / 150 lines |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sonnet 5.5 | default | 17.74 | 14.24 | 11.44 | 71.3 % | 42.4 % | 22.26 | 0.7 | 117 | 2.57 |
+| | low | 17.83 | 14.18 | 11.11 | 69.3 % | 41.3 % | 19.62 | 0.7 | 117 | 2.53 |
+| | medium | 17.23 | 13.76 | 11.08 | 69.3 % | 38.0 % | 21.62 | 0.7 | 117 | 2.53 |
+| | high | 17.90 | 14.36 | 11.73 | 68.6 % | 40.2 % | 20.25 | 0.9 | 154 | 2.64 |
+| | xhigh | 16.78 | 13.36 | 11.08 | 71.3 % | 43.5 % | 20.99 | 1.3 | 201 | 2.68 |
+| | max | 15.69 | 12.17 | 9.36 | 70.1 % | 40.2 % | 18.35 | 31.0 | 4,214 | 10.41 |
+| Haiku 5.5 | default | 25.37 | 22.63 | 19.58 | 57.5 % | 27.2 % | 31.43 | 1.4 | 304 | 0.60 |
+| | low | 25.69 | 22.86 | 18.74 | 57.9 % | 29.3 % | 32.17 | 1.3 | 286 | 0.50 |
+| | medium | 25.06 | 22.32 | 18.97 | 57.5 % | 26.1 % | 32.91 | 1.4 | 331 | 0.63 |
+| | high | 26.91 | 23.93 | 19.12 | 58.2 % | 25.0 % | 32.70 | 2.5 | 538 | 0.67 |
+| | xhigh | 28.38 | 24.77 | 18.81 | 58.2 % | 28.3 % | 34.07 | 4.1 | 852 | 0.92 |
+| | max | 25.30 | 21.66 | 17.57 | 55.9 % | 26.1 % | 31.75 | 10.9 | 2,485 | 1.86 |
+
+Order at every effort level: Opus 5.5, Fable 5.2, Sonnet 5.5, Haiku 5.5. Against Opus at the same effort, raw CER
+is +4.7 to +6.9 points for Sonnet and +13.4 to +17.1 for Haiku, every interval excluding zero. Max effort
+helps Sonnet (raw CER -2.1 points [-3.1, -1.0] against its default), but it stays behind Opus at default
+effort, for twice the API price and about 40 times the call time. Haiku gains nothing on the raw CER.
+
 **Recommendation**: freeze `claude-opus-5-5`, prompt v1, 25 lines per call, default effort, which is what
 the test sets above were annotated with. Use max only if the new collection is made of tables whose
 numbers matter: for 5,000 lines, about 20 h of call time instead of 1 h 10 (divided by `--jobs`), and

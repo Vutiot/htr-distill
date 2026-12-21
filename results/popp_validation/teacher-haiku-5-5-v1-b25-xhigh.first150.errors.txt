@@ -1,0 +1,10 @@
+150 lines, 1202 reference words, 835 word errors (WER 69.47%)
+            case:    18 ( 2.2% of errors)  'M'->'m' x5, 'Chef'->'chef' x3, 'marguerite'->'Marguerite' x2, 'charente'->'Charente', 'm'->'M'
+          accent:     8 ( 1.0% of errors)  'Frederic'->'Frédéric', 'Josephine'->'Joséphine', 'infirmière'->'infirmiere', 'Josserand'->'Jossérand', 'Eugenie'->'Eugénie'
+           punct:    99 (11.9% of errors)  'ch'->'ch.' x28, 'P'->'P.' x14, 'f'->'f.' x8, 'ép'->'ép.' x7, 'S'->'S.' x5
+ abbrev_expanded:    15 ( 1.8% of errors)  'M'->'Me' x2, 'S'->'Set', 'Rec'->'Rec⁴', 'C'->'C.N.E.', 'fe'->'fᵐᵉ'
+     proper_noun:    79 ( 9.5% of errors)  'Chef'->'-' x2, 'Sne'->'1re' x2, 'Mne'->'Mre' x2, 'TCRP'->'7CRP', 'Négociant'->'P98'
+       other_sub:   416 (49.8% of errors)  'ch'->'-' x6, 'M'->'ép.' x5, 'M'->'ch.' x4, 'P'->'F.' x4, 'O'->'ch.' x3
+       insertion:   170 (20.4% of errors)  ''->'-' x22, ''->'—' x18, ''->'/' x15, ''->'ch.' x8, ''->'·' x5
+        deletion:    30 ( 3.6% of errors)  'ch'->'' x6, 'C'->'' x3, 'S'->'' x2, 'M'->'' x2, 'R'->'' x2
+numbers: 58.2% of 261 read exactly, 5-digit 28.3% of 92, digit CER 34.07%, 69 extra
