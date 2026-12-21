@@ -1,0 +1,72 @@
+import numpy as np
+import pytest
+
+from htr_distill.metrics import (
+    LineStats,
+    Normalizer,
+    align,
+    bootstrap_ci,
+    edit_distance,
+    evaluate,
+    paired_bootstrap,
+)
+
+
+@pytest.mark.parametrize(
+    "a,b,d",
+    [("", "", 0), ("abc", "", 3), ("", "abc", 3), ("kitten", "sitting", 3), ("flaw", "lawn", 2)],
+)
+def test_edit_distance(a, b, d):
+    assert edit_distance(a, b) == d
+    assert sum(op != "=" for op, _, _ in align(a, b)) == d
+
+
+def test_align_ops():
+    ops = [op for op, _, _ in align("abc", "abxc")]
+    assert ops == ["=", "=", "I", "="]
+    ops = [op for op, _, _ in align("abc", "ac")]
+    assert ops == ["=", "D", "="]
+
+
+def test_line_stats_and_corrections():
+    lex = {"le", "chat", "chien", "dort"}
+    # "chaf" is not a word, the hypothesis "corrects" it to "chien"
+    s = LineStats.compute("le chaf dort", "le chien dort", lex)
+    assert s.ref_words == 3 and s.word_errors == 1 and s.corrections == 1
+    # a plain misreading into a non-word is not a correction
+    s = LineStats.compute("le chat dort", "le chut dort", lex)
+    assert s.corrections == 0
+    s = LineStats.compute("le chat", "le chat noir", lex)
+    assert s.word_ins == 1 and s.char_ins == 5
+
+
+def test_normalizer():
+    n = Normalizer()
+    assert n("L'Assurance,  n° 3.") == "l assurance n 3"
+    assert Normalizer(strip_accents=True)("Déménagement à") == "demenagement a"
+    assert Normalizer(abbreviations=(("d°", "dito"),))("d° Jeannine") == "dito jeannine"
+
+
+def test_corpus_cer_is_weighted_by_length():
+    rep, _ = evaluate(["aaaa", "b"], ["aaaa", "c"], n_boot=50)
+    assert rep.cer == pytest.approx(1 / 5)
+    assert rep.wer == pytest.approx(1 / 2)
+
+
+def test_bootstrap_ci_contains_point():
+    rng = np.random.default_rng(1)
+    den = rng.integers(20, 80, 300)
+    num = rng.binomial(den, 0.08)
+    lo, hi = bootstrap_ci(num, den, n_boot=500)
+    assert lo < num.sum() / den.sum() < hi
+
+
+def test_paired_bootstrap_detects_difference():
+    rng = np.random.default_rng(2)
+    den = rng.integers(20, 80, 400)
+    a = rng.binomial(den, 0.10)
+    b = rng.binomial(den, 0.05)
+    res = paired_bootstrap(a, b, den, n_boot=2000)
+    assert res["diff"] > 0 and res["ci_low"] > 0 and res["p_value"] < 0.01
+    same = paired_bootstrap(a, a, den, n_boot=200)
+    assert same["diff"] == 0 and same["p_value"] == 1.0

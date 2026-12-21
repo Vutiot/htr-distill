@@ -1,0 +1,41 @@
+{
+  "gt": "data/popp/test/gt.jsonl",
+  "pred": "results/popp_test/pylaia-rimes.jsonl",
+  "missing": 0,
+  "raw": {
+    "n_lines": 479,
+    "cer": 0.9528507514053,
+    "wer": 0.9997198094704399,
+    "cer_ci": [
+      0.9501602132263963,
+      0.955611486886045
+    ],
+    "wer_ci": [
+      0.9991389207807119,
+      1.0
+    ],
+    "sub_rate": 0.0412412527245612,
+    "del_rate": 0.9116094986807388,
+    "ins_rate": 0.0,
+    "word_ins_rate": 0.0,
+    "correction_rate": null
+  },
+  "normalized": {
+    "n_lines": 479,
+    "cer": 0.9472738860884177,
+    "wer": 0.9975124378109452,
+    "cer_ci": [
+      0.9444099115054562,
+      0.9499768696929202
+    ],
+    "wer_ci": [
+      0.9958134763478063,
+      0.9989095097387137
+    ],
+    "sub_rate": 0.036444753461961875,
+    "del_rate": 0.9108291326264558,
+    "ins_rate": 0.0,
+    "word_ins_rate": 0.0,
+    "correction_rate": null
+  }
+}
