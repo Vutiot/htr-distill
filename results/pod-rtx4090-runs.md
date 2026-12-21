@@ -16,3 +16,27 @@ Peak memory is `torch.cuda.max_memory_reserved`. A tiny smoke-test model shared 
 during part of the RIMES run, so its ms/line is slightly pessimistic.
 Repetition loops still inflate POPP and Belfort: outputs longer than twice the reference
 plus 20 characters are 12 lines in bf16 against 26 in NF4 on POPP, 7 against 8 on Belfort.
+
+## LoRA fine-tuning on RIMES train (`scripts/vlm_finetune.py`)
+
+10,188 lines, 3 epochs (3,822 steps), batch 8, LoRA rank 16 / alpha 32 on the language model
+and the vision encoder, lr 1e-4 (50 warm-up steps, cosine), gradient checkpointing (without it
+batch 8 runs out of memory). About 1.4-1.5 s/step, 19.9 GiB peak, about 1 h 45 in all with
+validations. Final adapter, full validation (1,138 lines): CER 2.37 % raw.
+
+| RIMES test, 778 lines | CER raw [95 % CI] | WER raw | CER normalised |
+|---|---|---|---|
+| PyLaia (Teklia) | 4.32 % [3.54, 5.20] | 15.25 % | 3.87 % |
+| PyLaia + language model | 3.37 % [2.60, 4.27] | 10.55 % | 2.91 % |
+| Qwen3-VL-8B zero-shot, bf16 | 4.58 % [3.66, 5.59] | 12.56 % | 3.91 % |
+| **Qwen3-VL-8B + LoRA** | **2.05 % [1.31, 2.91]** | **5.50 %** | **1.75 %** |
+
+Paired bootstrap LoRA - PyLaia+LM: -1.32 points [-1.59, -1.05]. Inference: 230 ms/line
+(adapter not merged), 18.4 GiB.
+
+Overlap check: 118 test lines have a text that also occurs in train (set phrases); no identical
+image among those with the same width. The gain does not come from them: CER on the
+660 other lines is 1.90 %.
+
+Validation on the fixed 300-line subset levels off from step 1,600-2,000 (2.7-3.0 %, noise
+included): 1.5 epochs would probably do nearly as well.
