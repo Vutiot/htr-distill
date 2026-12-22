@@ -1,5 +1,10 @@
 # Teacher calibration (BRIEF step 2), 2026-12-21
 
+**Frozen on 2026-12-22**: `claude-opus-5-5` through `claude -p` (subscription), default effort, prompt v1
+(`5bda393864f3`), 25 lines per call: the defaults of `scripts/teacher_annotate.py`. Keep them for the whole
+project. Why: best raw CER of every model tried on POPP, fewest silent errors, no worse than Gemini 4 Carbon in
+a blind human judgement, and no API cost.
+
 Teacher: `claude-opus-5-5` through `claude -p` (subscription), prompt v1 (`5bda393864f3`),
 25 lines per call, CLI 2.1.353 (first 50 POPP lines: pilot, CLI 2.1.336). Full test sets,
 no missing or empty line. RIMES was run in 3 parts and POPP in 2, in parallel, cut on batch
@@ -177,5 +182,5 @@ numbers matter: for 5,000 lines, about 20 h of call time instead of 1 h 10 (divi
 2.4 times the tokens' price.
 
 See also [teacher-doubt.md](teacher-doubt.md) (does the teacher flag its own errors?) and
-[teacher-other-models.md](teacher-other-models.md) (Gemini and Mistral). The second one keeps Gemini 4 Carbon as a
-finalist: compare it with Opus on the verified lines of the new collection before freezing.
+[teacher-other-models.md](teacher-other-models.md) (Gemini and Mistral). Gemini 4 Carbon low came
+second; a blind human judgement found no winner between the two, and Opus was frozen.

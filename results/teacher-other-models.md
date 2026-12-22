@@ -55,8 +55,8 @@ Paired differences in raw CER, 95 % interval:
   (Carbon medium: $6.13 for a cap of $2).
 - Gemini Helium is not offered by Antigravity with an API key.
 
-**Shortlist**: Opus 5.5 through Claude Code (default effort) and Gemini 4 Carbon low. Compare both on the
-verified lines of the new collection before freezing the teacher.
+**Shortlist**: Opus 5.5 through Claude Code (default effort) and Gemini 4 Carbon low. Opus was frozen after the
+blind judgement below.
 
 ## Blind human judgement, Opus 5.5 (Claude Code) against Gemini 4 Carbon low
 

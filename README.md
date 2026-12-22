@@ -14,7 +14,7 @@ transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
 | Step | State |
 |---|---|
 | 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done and smoke-tested (2B, CPU), 8B GPU runs to do |
-| 2. Calibrate the teacher (Claude, `claude -p`) | annotation script and error typology ready; runs to do (see [docs/runbook.md](docs/runbook.md)) |
+| 2. Calibrate the teacher (Claude, `claude -p`) | done: `claude-opus-5-5`, default effort, prompt v1, 25 lines per call, frozen on 2026-12-22 (see [results/teacher-calibration.md](results/teacher-calibration.md)) |
 | 3. Choose and segment a new unannotated fonds | to do |
 | 4. Distillation curve (200 / 1,000 / 5,000 lines) | to do |
 

@@ -14,7 +14,8 @@ python -m htr_distill.data rimes popp belfort --splits test   # ~2 GB download f
 
 ## A. Teacher calibration with `claude -p` (no GPU; the machine where Claude Code is logged in)
 
-Fix the model once and keep it for the whole project. Default: `claude-opus-5-5`.
+The teacher is frozen (2026-12-22): `claude-opus-5-5`, default effort, prompt v1, 25 lines per call, which are
+the script's defaults. Do not pass `--model`, `--effort`, `--prompt-version` or `--batch-size` for the project's annotations.
 
 ```bash
 claude --version          # logged in with the subscription?
