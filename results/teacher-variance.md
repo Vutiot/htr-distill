@@ -111,6 +111,37 @@ to slightly better in nopunct CER.
 **Consequence**: the frozen teacher is Opus 5.6, called by its exact id; `teacher_annotate.py` warns if
 Claude Code reports another model. Record the date of each annotation run.
 
+## Opus 5.6: run-to-run variance (22 December)
+
+Three runs with prompt v1 (`popp_validation/teacher-opus-5-6-v1-b25-run{1,2,3}`) and two with `v1-doubt`
+(`popp_validation_doubt/opus-5-6-default-run{1,2}`), 150 lines each, subscription.
+
+| Run | CER raw | CER nopunct | Numbers exact | 5-digit exact |
+|---|---:|---:|---:|---:|
+| v1, run 1 | 11.13 | 5.59 | 80.5 % | 66.3 % |
+| v1, run 2 | 11.44 | 5.89 | 80.1 % | 66.3 % |
+| v1, run 3 | 11.19 | 5.74 | 80.5 % | 66.3 % |
+| v1-doubt, run 1 | 11.60 | 6.14 | | |
+| v1-doubt, run 2 | 11.55 | 6.14 | | |
+| v1-doubt, 21/12 (labelled Opus 5.5) | 11.57 | 5.96 | | |
+
+| Pair | Lines that change | Words that change |
+|---|---:|---:|
+| Opus 5.6, v1, any two of the three runs | 25–28 % | 3.8–5.0 % |
+| Opus 5.6, v1-doubt, run 1 – run 2 | 31.3 % | 4.6 % |
+| Opus 5.6 v1-doubt runs – the 21/12 v1-doubt run | 29–31 % | 4.2–4.4 % |
+| Carbon low, run 1 – run 2 | 30.7 % | 4.3 % |
+| Opus 5.6 (any v1-doubt run) – Carbon low | 53–59 % | 9.5–10.1 % |
+
+The raw CER moves by 0.3 point between runs, the nopunct CER by 0.3, the share of exact numbers by 0.4.
+Opus 5.6 and Carbon low are equally stable. The 21 December run labelled Opus 5.5 is as close to the Opus 5.6
+runs as they are to each other.
+
+Doubtful words, Opus 5.6 `v1-doubt` (same measures as [teacher-doubt.md](teacher-doubt.md)): silent errors
+5.7 % and 5.5 % of the words, recall 66 % and 65 %, precision 42 % and 41 %, against 5.3 %, 67 % and 42 %
+for the 21 December run. The rule below gives the same answer with the Opus 5.6 runs: it saves 6 to 12 % of
+the disputed words (7 to 14 words) and misses 2 to 7 more errors.
+
 ## Variance between runs of the same model
 
 Share of lines and of words that change between two runs (nopunct):
