@@ -5,14 +5,6 @@
    "raw": 11.57,
    "nopunct": 5.96
   },
-  "opus2": {
-   "raw": 14.05,
-   "nopunct": 9.14
-  },
-  "opus3": {
-   "raw": 14.22,
-   "nopunct": 9.12
-  },
   "carbon1": {
    "raw": 11.8,
    "nopunct": 6.05
@@ -23,14 +15,6 @@
   }
  },
  "pairs": {
-  "opus1-opus2": {
-   "lines_pct": 74.0,
-   "words_pct": 18.2
-  },
-  "opus1-opus3": {
-   "lines_pct": 72.0,
-   "words_pct": 17.4
-  },
   "opus1-carbon1": {
    "lines_pct": 55.3,
    "words_pct": 9.8
@@ -38,26 +22,6 @@
   "opus1-carbon2": {
    "lines_pct": 56.0,
    "words_pct": 9.8
-  },
-  "opus2-opus3": {
-   "lines_pct": 60.7,
-   "words_pct": 11.0
-  },
-  "opus2-carbon1": {
-   "lines_pct": 76.0,
-   "words_pct": 15.8
-  },
-  "opus2-carbon2": {
-   "lines_pct": 76.7,
-   "words_pct": 15.2
-  },
-  "opus3-carbon1": {
-   "lines_pct": 76.0,
-   "words_pct": 15.2
-  },
-  "opus3-carbon2": {
-   "lines_pct": 76.7,
-   "words_pct": 15.0
   },
   "carbon1-carbon2": {
    "lines_pct": 30.7,
@@ -82,42 +46,6 @@
    "flagged": 105,
    "flagged_errors": 71,
    "missing": 21
-  },
-  "opus2-carbon1": {
-   "words": 1200,
-   "errors": 238,
-   "disputed": 190,
-   "disputed_errors": 157,
-   "flagged": 155,
-   "flagged_errors": 128,
-   "missing": 37
-  },
-  "opus2-carbon2": {
-   "words": 1200,
-   "errors": 238,
-   "disputed": 182,
-   "disputed_errors": 148,
-   "flagged": 143,
-   "flagged_errors": 120,
-   "missing": 37
-  },
-  "opus3-carbon1": {
-   "words": 1203,
-   "errors": 234,
-   "disputed": 183,
-   "disputed_errors": 151,
-   "flagged": 154,
-   "flagged_errors": 124,
-   "missing": 39
-  },
-  "opus3-carbon2": {
-   "words": 1203,
-   "errors": 234,
-   "disputed": 180,
-   "disputed_errors": 145,
-   "flagged": 146,
-   "flagged_errors": 118,
-   "missing": 39
   }
  }
 }

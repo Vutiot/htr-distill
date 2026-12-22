@@ -1,9 +1,21 @@
 # Teacher run-to-run variance, and the "review only doubtful disagreements" rule, 2026-12-22
 
-POPP validation, first 150 lines, prompt `v1-doubt` (the teacher also lists the words it is unsure of).
-Opus 5.5 through `claude -p` at the CLI's default effort, Gemini 4 Carbon low through OpenRouter. Words are
-compared at the `nopunct` level. Script: `scripts/teacher_variance.py`; numbers in
-`popp_validation_doubt/variance.json`.
+POPP validation, first 150 lines. Claude models through `claude -p` at the CLI's default effort, Gemini 4
+Carbon low through OpenRouter. Words are compared at the `nopunct` level. Script: `scripts/teacher_variance.py`;
+numbers in `popp_validation_doubt/variance.json` (Opus run of the 21st against the two Carbon runs).
+
+**Outcome**: the teacher is frozen as **Opus 5.6** (`claude-opus-5-6`) through Claude Code, default effort,
+prompt v1, 25 lines per call, the defaults of `scripts/teacher_annotate.py`; Gemini 4 Carbon low is the second
+reader. The runs labelled "Opus 5.5 through Claude Code" on 21 December were very probably read by Opus 5.6:
+their file names and `model` fields say `claude-opus-5-5`, and are kept as they are.
+
+The outputs of the Opus 5.5 runs made on 22 December (`popp_validation_doubt/opus-5-5-default-run{2,3}.*`
+and `popp_validation/recheck-2026-12-22/`) were removed from the branch; they are in commit `134c2cc`.
+Their numbers are kept below.
+
+> **Fun fact.** The author was beta-testing Opus 5.6 at the time. That is probably why the Claude Code runs
+> labelled Opus 5.5 on 21 December read like Opus 5.6: comparing the runs with each other showed it before
+> anyone knew the reason. Probable, not proven.
 
 ## Opus 5.5 got worse between 21 and 22 December
 
@@ -28,7 +40,8 @@ On 21 December a dozen Opus runs (prompts v1 and v2, every effort) all fell betw
 on 150 lines. On 22 December, every one of five runs is between 8.9 and 10.5. Unchanged between the two
 days: the images (files dated 21 December, sizes as in `gt.jsonl`), the prompts (same hashes), Claude Code
 2.1.353, user settings (not loaded: `--setting-sources ""`), and the model Claude Code reports serving
-(`claude-opus-5-5`). Changed: output tokens per line (116 on the 21st at default, low and high; 134 to 190 on
+(`claude-opus-5-5`; `teacher_annotate.py` already compared it with the requested name and warns on a
+mismatch, but did not record it). Changed: output tokens per line (116 on the 21st at default, low and high; 134 to 190 on
 the 22nd). The two new runs make the same mistakes as each other ("Cocquart Fanny", "Cuisinier"),
 so this is a change in what is served, not noise.
 
@@ -91,12 +104,12 @@ The runs labelled "Opus 5.5 through Claude Code" on 21 December are as close to 
 one model, with the same speed (0.8 s/line) and the same 116 output tokens per line; genuine Opus 5.5
 (through the API on the 21st, through Claude Code on the 22nd) forms another group. The likeliest
 explanation is that on 21 December Claude Code was served Opus 5.6, or a model that reads like it, under the
-`claude-opus-5-5` name. This is an inference from the outputs: the served model was not logged on the 21st.
+`claude-opus-5-5` name. This is an inference from the outputs: the reported model name was not recorded on the 21st.
 Opus 5.6 and Carbon low are then close: on 150 lines Opus 5.6 is 0.3 to 1.2 points better in raw CER and level
 to slightly better in nopunct CER.
 
-**Consequence for the frozen teacher**: until this is understood, check every annotation run against a
-few lines with ground truth before using it, and record the date of each run.
+**Consequence**: the frozen teacher is Opus 5.6, called by its exact id; `teacher_annotate.py` warns if
+Claude Code reports another model. Record the date of each annotation run.
 
 ## Variance between runs of the same model
 

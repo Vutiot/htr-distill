@@ -13,10 +13,11 @@ teacher variant (see results/teacher-calibration.md for the comparison).
 to a Gemini model through Google's Antigravity CLI with ``GEMINI_API_KEY``, ``--backend vibe`` to a
 Mistral model through the Mistral Vibe CLI and OpenRouter (all paid: see ``--max-cost``).
 A ``<out>.meta.json`` file records the model, the prompt, the CLI version and the dates:
-every annotation of the project must come from the same teacher.
+every annotation of the project must come from the same teacher. The frozen teacher (2026-12-22) is
+``claude-opus-5-6`` through Claude Code, default effort, prompt v1, 25 lines per call: the defaults here.
 
     python scripts/teacher_annotate.py --split-dir data/rimes/test \
-        --out results/rimes_test/teacher-claude.jsonl --model claude-opus-5-5
+        --out results/rimes_test/teacher-claude.jsonl
 """
 
 from __future__ import annotations
@@ -367,7 +368,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--split-dir", type=Path, required=True, help="folder with images/ and gt.jsonl (text may be empty)")
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--model", default="claude-opus-5-5", help="exact model id: keep it fixed for the whole project")
+    p.add_argument("--model", default="claude-opus-5-6", help="exact model id: the frozen teacher is the default")
     p.add_argument("--batch-size", type=int, default=25)
     p.add_argument("--limit", type=int)
     p.add_argument("--prompt-version", default="v1", choices=sorted(PROMPTS))

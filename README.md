@@ -14,7 +14,7 @@ transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
 | Step | State |
 |---|---|
 | 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done and smoke-tested (2B, CPU), 8B GPU runs to do |
-| 2. Calibrate the teacher (Claude, `claude -p`) | `claude-opus-5-5`, default effort, prompt v1, 25 lines per call, frozen on 2026-12-22; **freeze suspended**: it reads worse on 22 December than on the 21st, cause unknown (see [results/teacher-variance.md](results/teacher-variance.md)) |
+| 2. Calibrate the teacher (Claude, `claude -p`) | done: `claude-opus-5-6` through Claude Code, default effort, prompt v1, 25 lines per call, frozen on 2026-12-22; Gemini 4 Carbon low as second reader (see [results/teacher-calibration.md](results/teacher-calibration.md) and [results/teacher-variance.md](results/teacher-variance.md)). Fun fact: the author was beta-testing Opus 5.6, which probably explains why the Claude Code runs labelled Opus 5.5 on 21 December read like Opus 5.6; comparing runs showed it before the reason was known. |
 | 3. Choose and segment a new unannotated fonds | to do |
 | 4. Distillation curve (200 / 1,000 / 5,000 lines) | to do |
 

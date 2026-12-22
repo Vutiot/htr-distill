@@ -56,7 +56,8 @@ Paired differences in raw CER, 95 % interval:
 - Gemini Helium is not offered by Antigravity with an API key.
 
 **Shortlist**: Opus 5.5 through Claude Code (default effort) and Gemini 4 Carbon low. Opus was frozen after the
-blind judgement below.
+blind judgement below, as `claude-opus-5-6`: the Claude Code runs of 21 December labelled Opus 5.5 were very
+probably read by Opus 5.6 (see [teacher-variance.md](teacher-variance.md)). Carbon low is the second reader.
 
 ## Blind human judgement, Opus 5.5 (Claude Code) against Gemini 4 Carbon low
 

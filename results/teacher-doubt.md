@@ -6,7 +6,8 @@ per call, through Claude Code. A *silent* error is a wrong word that was not fla
 would go back to. Percentages are shares of the reference words, except flagged (share of the output words),
 precision (flagged words that are wrong) and recall (errors that are flagged). Missing and extra words
 count as errors, and a missing word is always silent. Words are compared at the `nopunct` level (no case, no
-punctuation). Files: `popp_validation_doubt/`.
+punctuation). Files: `popp_validation_doubt/`. The Opus runs (21 December) are labelled Opus 5.5 but were
+very probably read by Opus 5.6 (see [teacher-variance.md](teacher-variance.md)).
 
 | Model | Effort | CER raw | wrong words | **silent errors** | flagged | precision | recall | wrong names | silent, names |
 |---|---|---|---|---|---|---|---|---|---|

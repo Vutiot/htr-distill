@@ -1,9 +1,15 @@
 # Teacher calibration (BRIEF step 2), 2026-12-21
 
-**Frozen on 2026-12-22, freeze suspended the same day** (see [teacher-variance.md](teacher-variance.md): Opus 5.5 through Claude Code reads worse on the 22nd than on the 21st, cause unknown): `claude-opus-5-5` through `claude -p` (subscription), default effort, prompt v1
+**Frozen on 2026-12-22**: `claude-opus-5-6` through `claude -p` (subscription), default effort, prompt v1
 (`5bda393864f3`), 25 lines per call: the defaults of `scripts/teacher_annotate.py`. Keep them for the whole
-project. Why: best raw CER of every model tried on POPP, fewest silent errors, no worse than Gemini 4 Carbon in
-a blind human judgement, and no API cost.
+project. Gemini 4 Carbon low is the second reader. Why: the runs below, labelled `claude-opus-5-5`, were very
+probably read by Opus 5.6 (see [teacher-variance.md](teacher-variance.md)); Opus 5.6 called by its own id reads
+the same way (CER nopunct 5.59 and 5.89 on these 150 POPP lines), while genuine Opus 5.5 reads about 3.5 points
+worse. It had the best raw CER of every model tried on POPP, the fewest silent errors, was no worse than Gemini 4
+Carbon in a blind human judgement, and has no API cost.
+
+**Labels**: in this report and in the files it cites, "Opus 5.5 through Claude Code" (21 December) is very
+probably Opus 5.6. File names and `model` fields are kept as they were written.
 
 Teacher: `claude-opus-5-5` through `claude -p` (subscription), prompt v1 (`5bda393864f3`),
 25 lines per call, CLI 2.1.353 (first 50 POPP lines: pilot, CLI 2.1.336). Full test sets,
@@ -176,11 +182,13 @@ is +4.7 to +6.9 points for Sonnet and +13.4 to +17.1 for Haiku, every interval e
 helps Sonnet (raw CER -2.1 points [-3.1, -1.0] against its default), but it stays behind Opus at default
 effort, for twice the API price and about 40 times the call time. Haiku gains nothing on the raw CER.
 
-**Recommendation**: freeze `claude-opus-5-5`, prompt v1, 25 lines per call, default effort, which is what
-the test sets above were annotated with. Use max only if the new collection is made of tables whose
+**Recommendation** (21 December): freeze `claude-opus-5-5`, prompt v1, 25 lines per call, default effort, which is what
+the test sets above were annotated with. Superseded on the 22nd by `claude-opus-5-6` with the same settings
+(see the top of this report). Use max only if the new collection is made of tables whose
 numbers matter: for 5,000 lines, about 20 h of call time instead of 1 h 10 (divided by `--jobs`), and
 2.4 times the tokens' price.
 
 See also [teacher-doubt.md](teacher-doubt.md) (does the teacher flag its own errors?) and
 [teacher-other-models.md](teacher-other-models.md) (Gemini and Mistral). Gemini 4 Carbon low came
-second; a blind human judgement found no winner between the two, and Opus was frozen.
+second; a blind human judgement found no winner between the two, and Opus (very probably 5.6) was frozen,
+as `claude-opus-5-6` (see [teacher-variance.md](teacher-variance.md)).
