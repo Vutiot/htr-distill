@@ -103,10 +103,12 @@ Opus 5.6 (voir le fait 6). Leurs fichiers gardent l'étiquette `claude-opus-5-5`
 
 - **Les 16 désaccords**, relus sur l'image par Claude (pas par un paléographe) :
   - le choix humain se défend très bien, l'écart venant de la mesure par distance (codes notés en marge,
-    chiffres justes) : lignes 29, 58, 65, 134 ;
-  - l'annotation de POPP semble fausse : ligne 62 (l'image montre 21344, comme les deux modèles, POPP note 21399) ;
+    chiffres justes) : lignes 29, 58, 62, 65, 134. Ligne 62 : le « 1 » isolé lu par Carbon est bien sur la page,
+    et l'annotation l'omet ; le code est incertain (lu 21344 par les deux modèles, 21399 par l'annotation, qui est
+    le code des concierges ailleurs dans POPP ; les deux derniers chiffres peuvent être des 9 à queue) ;
+  - l'annotation de POPP semble fausse : ligne 54 (l'image montre un nom proche de « Arnoult » ou « Arnould »,
+    pas « Armantz » ; impossible de départager les deux modèles) ;
   - discutables : lignes 25, 39, 125, 145 ;
-  - les deux lectures sont fausses : ligne 54 (code barré omis, nom propre incertain) ;
   - l'annotation semble avoir raison : lignes 2, 18, 28, 49, 89, 102.
 - **Source** : `results/popp_validation_judgement/`, `results/teacher-other-models.md`.
 - **Réserve** : lectures du 21 décembre (Opus très probablement 5.6). **Leçon** : une ligne isolée prive aussi

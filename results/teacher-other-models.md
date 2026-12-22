@@ -67,8 +67,8 @@ Opus better on 36, Carbon on 28, neither on 18. Sign test on the 64 decided line
 winner. The judge agreed with the POPP ground truth on 40 of the 56 lines where both took a side; the ground
 truth itself has errors on some of these lines (95 % CI of the agreement: 59 to 82 %). The ground truth
 favours Opus on 47 lines, Carbon on 26, with 9 ties. Of the 16 disagreements, read again on the image by Claude
-(not a palaeographer): the judge's choice holds up on 4 (lines 29, 58, 65, 134, where distance to the ground
-truth hinges on marginal codes or punctuation), the ground truth looks wrong on 1 (62), 4 are debatable
-(25, 39, 125, 145), both readings are wrong on 1 (54) and the ground truth looks right on 6 (2, 18, 28, 49, 89,
-102). The Opus readings judged here are those of 21 December, very probably Opus 5.6. Opus stays the teacher: it is not worse, it flags its
+(not a palaeographer): the judge's choice holds up on 5 (lines 29, 58, 62, 65, 134, where distance to the ground
+truth hinges on marginal codes or punctuation; on 62 the code itself is uncertain), the ground truth looks wrong
+on 1 (54: the name reads like "Arnoult" or "Arnould", not "Armantz"), 4 are debatable (25, 39, 125, 145) and the
+ground truth looks right on 6 (2, 18, 28, 49, 89, 102). The Opus readings judged here are those of 21 December, very probably Opus 5.6. Opus stays the teacher: it is not worse, it flags its
 doubts, and it runs on the subscription.
