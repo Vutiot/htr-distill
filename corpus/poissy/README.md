@@ -17,6 +17,28 @@ Ernest Meissonier, mayor of Poissy. Many hands.
 - The building account (roughly pages 026 to 153) is one hand and about a third of the pages, so more than a third of the
   lines. Keep this in mind when drawing the training and test sets.
 
+## Test and training sets
+
+`scripts/draw_splits.py` (seed 1869) draws both from the 11,724 lines of the 307 pages that are left after
+`excluded-pages.txt`:
+
+- **Test** (`test/`, `test-ids.txt`): 207 lines from 46 pages, 40 of them from the building account. 220 were drawn;
+  13 were dropped after looking at the images, before any reading (`test-rejected.txt`: printed letterheads,
+  pencil notes by the archivists, signatures, bad cuts).
+- **Training** (`train-ids.txt`): 5,000 lines from 260 other pages, 20 % from the building account. The first 200 and
+  1,000 ids are the smaller training sizes. These lines were not looked at one by one: some are printed or pencil notes.
+- Pages are separate, hands are not: the same person may have written a test page and a training page. The test
+  measures reading more of the same fonds, not reading an unknown hand.
+
+To rebuild the training images:
+
+```bash
+python scripts/download_pages.py --exclude corpus/poissy/excluded-pages.txt --out data/poissy_pages
+mkdir -p data/poissy_seg && tar xzf corpus/poissy/segmentation.tar.gz -C data/poissy_seg
+python scripts/extract_lines.py --pages data/poissy_pages --seg data/poissy_seg/seg \
+    --ids corpus/poissy/train-ids.txt --out data/poissy_train
+```
+
 ## Pilot results
 
 49 lines, 1,564 characters, in %, with 95 % bootstrap intervals over lines. The main figure is the WER without case

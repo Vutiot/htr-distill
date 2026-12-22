@@ -1,0 +1,13 @@
+poissy_001_003 # printed letterhead
+poissy_001_006 # printed letterhead
+poissy_243_006 # printed letterhead
+poissy_266_002 # printed letterhead
+poissy_266_004 # printed letterhead
+poissy_169_000 # folio number in pencil
+poissy_281_003 # folio number in pencil
+poissy_348_001 # folio number in pencil
+poissy_185_018 # archivist's note in pencil
+poissy_243_025 # signature
+poissy_351_010 # signature
+poissy_266_001 # badly cut fragment
+poissy_363_053 # badly cut fragment
