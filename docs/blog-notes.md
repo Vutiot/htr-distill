@@ -133,3 +133,17 @@ Opus 5.6 (voir le fait 6). Leurs fichiers gardent l'étiquette `claude-opus-5-5`
 - **Réserve** : seuls les codes à 5 chiffres sont comptés ; une dizaine de lignes ont un code à 4 chiffres
   (comme 9132), qu'un autre calcul ajoute pour arriver à 102 codes. Quelques règles reposent sur un prénom ou un lieu et sont fortuites. Ces règles servent à évaluer
   les teachers, jamais à les guider : le teacher reste sans contexte propre au corpus.
+
+## 11. Le modèle le plus cher n'est pas le meilleur lecteur
+
+- **Constat** : GPT 6.3 Astra, le modèle le plus cher essayé (8 $ et 40 $ par million de tokens), lit
+  POPP deux fois moins bien qu'Opus 5.6, et l'effort medium n'aide pas.
+- **Chiffres** : sur 150 lignes de validation, CER nopunct 12,4 à 12,7 % contre 5,6 à 5,9 % pour Opus
+  5.6 et 6,1 à 6,5 % pour Carbon low ; 31 à 34 codes à 5 chiffres justes sur 92, contre 61 pour Opus.
+  Écart apparié de CER brut avec Opus : +7,2 à +7,9 points. Comme second lecteur, il conteste deux fois
+  plus de mots que Carbon pour une vingtaine d'erreurs d'Opus attrapées en plus, soit environ six mots à
+  relire par erreur supplémentaire.
+- **Exemple** : 18377 lu 18217, 22408 lu 21408, « Chinais » lu « Chimais ».
+- **Source** : `results/teacher-other-models.md`, section GPT 6.3 Astra.
+- **Réserve** : un seul fonds, un seul prompt (v1, écrit et réglé avec Claude), efforts high et plus non
+  essayés. Coût total environ 1,25 $.

@@ -72,3 +72,40 @@ truth hinges on marginal codes or punctuation; on 62 the code itself is uncertai
 on 1 (54: the name reads like "Arnoult" or "Arnould", not "Armantz"), 4 are debatable (25, 39, 125, 145) and the
 ground truth looks right on 6 (2, 18, 28, 49, 89, 102). The Opus readings judged here are those of 21 December, very probably Opus 5.6. Opus stays the teacher: it is not worse, it flags its
 doubts, and it runs on the subscription.
+
+## GPT 6.3 Astra (OpenRouter), 2026-12-22
+
+Same protocol as Carbon: first 150 POPP validation lines, prompt v1 unchanged, 25 lines per call, no
+profession-code context. OpenRouter reported `openai/gpt-6.3-astra` served on every call. Cost: about
+$1.25 for the three runs (low $0.59 with the 25-line trial, medium $0.60, low run 2 about $0.17 by the
+script's count, which may miss part of it). High and above were not tried. Scored by
+`scripts/compare_teachers.py` (`popp_validation_openrouter/astra-comparison.json`).
+
+| Run | CER raw | CER typo | CER nopunct | numbers exact % | 5-digit codes right / 92 |
+|---|---|---|---|---|---|
+| Opus 5.6 v1, 3 runs | 11.13–11.44 | 7.54–7.84 | 5.59–5.89 | 80.1–80.5 | 61 |
+| Astra low, run 1 | 18.36 | 15.00 | 12.56 | 65.9 | 33 |
+| Astra low, run 2 | 19.03 | 15.56 | 12.36 | 65.1 | 31 |
+| Astra medium | 18.47 | 15.13 | 12.70 | 66.7 | 34 |
+| Carbon low, 2 runs | 11.80–12.28 | 8.32–8.66 | 6.05–6.45 | 77.8–81.2 | 54–61 |
+
+Paired raw CER difference against Opus run 1 (95 % bootstrap interval over lines): Astra +7.2 to +7.9
+points (intervals from +5.7 to +9.6), Carbon +0.7 to +1.1 (from −0.4 to +2.2), Opus run 2 and 3
++0.05 to +0.3 (both intervals cross 0). Medium does no better than low. The two Astra low runs differ on
+125 of 150 lines. Typical Astra errors: digits of the codes (18377 read 18217 or 18317, 22408 read 21408),
+names (Marchal → Marechal, Chinais → Chimais), and added dots.
+
+Second reader, on the words of Opus run 1 (1219 words, 158 differ from the ground truth at the nopunct
+level; this alignment finds fewer errors than the one of teacher-variance.md):
+
+| Second reader | Opus words disputed | of which wrong | Opus wrong words not disputed |
+|---|---|---|---|
+| Opus run 2 / 3 | 46 | 27 / 33 | 131 / 125 |
+| Carbon low, 2 runs | 117–129 | 72–75 | 83–86 |
+| Astra, 3 runs | 254–265 | 90–94 | 64–68 |
+
+Astra disputes about twice as many words as Carbon and so catches some 20 more Opus errors, but two thirds of
+what it disputes is right in Opus: each extra error caught costs about six extra words to review. With
+Carbon and Astra together, Opus, Carbon and Astra agree on 919 words, of which 48 are wrong (5 %); 110 of
+the 158 Opus errors are disputed by at least one of the two. Astra is neither a teacher nor a good second
+reader for POPP; Opus 5.6 stays the teacher and Carbon low the second reader.
