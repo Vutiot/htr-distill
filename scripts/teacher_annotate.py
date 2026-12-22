@@ -175,10 +175,11 @@ USER_PROMPT_VIBE = (
 
 
 def call_openrouter(
-    ids: list[str], img_dir: Path, model: str, timeout: int, system_prompt: str, effort: str | None, key: str
+    ids: list[str], img_dir: Path, model: str, timeout: int, system_prompt: str, effort: str | None, key: str,
+    detail: str | None = None,
 ) -> tuple[dict[str, str], dict]:
     schema = SCHEMA_DOUBT if system_prompt == SYSTEM_PROMPT_DOUBT else SCHEMA
-    payload = build_payload(ids, img_dir, model, system_prompt, USER_PROMPT_API.format(n=len(ids)), schema, effort)
+    payload = build_payload(ids, img_dir, model, system_prompt, USER_PROMPT_API.format(n=len(ids)), schema, effort, detail)
     try:
         answer, info = chat(payload, key, timeout)
     except FatalAPIError as e:
@@ -340,7 +341,7 @@ def write_meta(path: Path, args, cli_version: str) -> None:
             f"refusing to mix with {args.model} / {prompt_hash}. Use another --out."
         )
     # Files written before these options existed have neither key: CLI default effort, scale 1.
-    if meta and (meta.get("effort"), meta.get("scale", 1)) != (args.effort, args.scale):
+    if meta and (meta.get("effort"), meta.get("scale", 1), meta.get("detail")) != (args.effort, args.scale, args.detail):
         sys.exit(f"{path} was produced with another --effort or --scale. Use another --out.")
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     meta.setdefault("started", now)
@@ -350,6 +351,7 @@ def write_meta(path: Path, args, cli_version: str) -> None:
             "prompt_version": args.prompt_version,
             "effort": args.effort,
             "scale": args.scale,
+            **({"detail": args.detail} if args.detail else {}),
             "prompt_sha": prompt_hash,
             "system_prompt": system_prompt,
             "user_prompt": user_prompt,
@@ -373,6 +375,7 @@ def main() -> None:
     p.add_argument("--limit", type=int)
     p.add_argument("--prompt-version", default="v1", choices=sorted(PROMPTS))
     p.add_argument("--effort", choices=("none", "minimal", "low", "medium", "high", "xhigh", "max"), help="default: the CLI's own default")
+    p.add_argument("--detail", choices=("low", "high", "original"), help="openrouter backend: image detail sent to the provider (default: unset)")
     p.add_argument("--scale", type=int, default=1, help="enlarge the images N times before sending them")
     p.add_argument("--backend", default="claude", choices=("claude", "openrouter", "antigravity", "vibe"))
     p.add_argument("--vibe", default="vibe", help="path of the Mistral Vibe CLI")
@@ -450,7 +453,7 @@ def main() -> None:
                         )
                     else:
                         result = call_openrouter(
-                            batches[k], img_dir, args.model, args.timeout, system_prompt, args.effort, key
+                            batches[k], img_dir, args.model, args.timeout, system_prompt, args.effort, key, args.detail
                         )
                     spent["usd"] += result[1].get("cost_usd") or 0.0
                     return result
@@ -464,7 +467,7 @@ def main() -> None:
         print(f"batch {k}: giving up, lines left for a later run", file=sys.stderr)
         return None
 
-    n_done, n_sent, cost, call_s, out_tokens, quota = 0, 0, 0.0, 0.0, 0, None
+    n_done, n_sent, cost, call_s, out_tokens, in_tokens, quota = 0, 0, 0.0, 0.0, 0, 0, None
     with (
         tempfile.TemporaryDirectory() as scaled,
         open(args.out, "a", encoding="utf-8", newline="\n") as fh,
@@ -496,12 +499,13 @@ def main() -> None:
             cost += info.get("cost_usd") or 0.0
             call_s += (info.get("duration_ms") or 0) / 1000
             out_tokens += (info.get("usage") or {}).get("output_tokens", 0)
+            in_tokens += (info.get("usage") or {}).get("input_tokens", 0)
             if info["models"] and not any(args.model in m for m in info["models"]):
                 print(f"warning: requested {args.model}, CLI reports {info['models']}", file=sys.stderr)
             print(
                 f"{n_sent}/{len(todo)} lines ({len(texts)}/{len(batch)} returned), "
                 f"{call_s / max(n_done, 1):.1f} s/line of call time, {out_tokens / max(n_done, 1):.0f} output tokens/line, "
-                f"API-equivalent cost ${cost:.2f}",
+                f"API-equivalent cost ${cost:.2f}" + (f", {in_tokens / max(n_sent, 1):.0f} input tokens/line" if in_tokens else ""),
                 flush=True,
             )
     if quota:

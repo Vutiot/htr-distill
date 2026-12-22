@@ -109,3 +109,18 @@ what it disputes is right in Opus: each extra error caught costs about six extra
 Carbon and Astra together, Opus, Carbon and Astra agree on 919 words, of which 48 are wrong (5 %); 110 of
 the 158 Opus errors are disputed by at least one of the two. Astra is neither a teacher nor a good second
 reader for POPP; Opus 5.6 stays the teacher and Carbon low the second reader.
+
+Fairness check on the images. The requests did not set the OpenAI image `detail`; `--detail` now sets it
+(unset by default, recorded in the meta). Input tokens: 288 per line both unset and with `"detail":
+"original"` (accepted), so the line images were not reduced. At scale 2 (images enlarged twice before
+sending), 1099 input tokens per line.
+
+| Run | CER raw | CER typo | CER nopunct | numbers exact % | 5-digit codes right / 92 | vs Opus run 1, raw (95 %) |
+|---|---|---|---|---|---|---|
+| Astra low, detail original | 18.18 | 14.78 | 12.28 | 66.3 | 32 | +7.1 (+5.5 to +8.6) |
+| Astra low, detail original, scale 2 | 17.98 | 14.42 | 10.56 | 69.7 | 38 | +6.9 (+5.3 to +8.5) |
+
+Enlarging helps Astra a little (nopunct −1.8 points, 4 to 7 more codes right) but leaves it far behind
+Opus 5.6 and Carbon low. Part of the gap may come from the route: Opus reads through Claude Code, one image
+per Read call, while Astra and Carbon get 25 images in one API request. Cost of the whole Astra comparison:
+about $3.05 (OpenRouter daily usage less the Carbon runs of the morning).

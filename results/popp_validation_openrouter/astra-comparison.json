@@ -49,6 +49,22 @@
    "codes_right": 34,
    "codes": 92
   },
+  "astra#4": {
+   "raw": 18.18,
+   "typo": 14.78,
+   "nopunct": 12.28,
+   "numbers": 66.3,
+   "codes_right": 32,
+   "codes": 92
+  },
+  "astra#5": {
+   "raw": 17.98,
+   "typo": 14.42,
+   "nopunct": 10.56,
+   "numbers": 69.7,
+   "codes_right": 38,
+   "codes": 92
+  },
   "carbon#1": {
    "raw": 12.28,
    "typo": 8.66,
@@ -91,6 +107,16 @@
    7.34,
    5.74,
    8.95
+  ],
+  "astra#4 - opus#1": [
+   7.05,
+   5.5,
+   8.64
+  ],
+  "astra#5 - opus#1": [
+   6.85,
+   5.29,
+   8.51
   ],
   "carbon#1 - opus#1": [
    1.14,
@@ -138,6 +164,20 @@
    "disputed": 254,
    "disputed_errors": 90,
    "agreed_wrong": 68
+  },
+  "opus#1 / astra#4": {
+   "words": 1219,
+   "errors": 158,
+   "disputed": 267,
+   "disputed_errors": 99,
+   "agreed_wrong": 59
+  },
+  "opus#1 / astra#5": {
+   "words": 1219,
+   "errors": 158,
+   "disputed": 221,
+   "disputed_errors": 87,
+   "agreed_wrong": 71
   },
   "opus#1 / carbon#1": {
    "words": 1219,

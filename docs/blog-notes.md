@@ -143,7 +143,10 @@ Opus 5.6 (voir le fait 6). Leurs fichiers gardent l'étiquette `claude-opus-5-5`
   Écart apparié de CER brut avec Opus : +7,2 à +7,9 points. Comme second lecteur, il conteste deux fois
   plus de mots que Carbon pour une vingtaine d'erreurs d'Opus attrapées en plus, soit environ six mots à
   relire par erreur supplémentaire.
+  Les images n'étaient pas réduites (288 tokens par ligne, avec ou sans `detail: original`) ; les agrandir
+  deux fois n'améliore Astra qu'un peu (CER nopunct 10,6 %, 38 codes justes).
 - **Exemple** : 18377 lu 18217, 22408 lu 21408, « Chinais » lu « Chimais ».
 - **Source** : `results/teacher-other-models.md`, section GPT 6.3 Astra.
 - **Réserve** : un seul fonds, un seul prompt (v1, écrit et réglé avec Claude), efforts high et plus non
-  essayés. Coût total environ 1,25 $.
+  essayés. Opus passe par Claude Code, image par image, et Astra par l'API, 25 images par requête : une
+  petite partie de l'écart peut venir de la route. Coût total environ 3 $.

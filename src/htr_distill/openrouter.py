@@ -34,14 +34,18 @@ def load_key(env_file: Path = Path(".env"), name: str = "OPENROUTER_API_KEY") ->
 
 
 def build_payload(
-    ids: list[str], img_dir: Path, model: str, system_prompt: str, user_prompt: str, schema: dict, effort: str | None
+    ids: list[str], img_dir: Path, model: str, system_prompt: str, user_prompt: str, schema: dict, effort: str | None,
+    detail: str | None = None,
 ) -> dict:
     """One request for a batch of lines: each image is preceded by its id."""
     content: list[dict] = [{"type": "text", "text": user_prompt}]
     for i in ids:
         data = base64.b64encode((img_dir / f"{i}.png").read_bytes()).decode()
         content.append({"type": "text", "text": f"id `{i}`:"})
-        content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{data}"}})
+        image = {"url": f"data:image/png;base64,{data}"}
+        if detail:  # OpenAI image detail ("low", "high", "original"); unset = the provider's default
+            image["detail"] = detail
+        content.append({"type": "image_url", "image_url": image})
     payload = {
         "model": model,
         "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": content}],
@@ -71,6 +75,7 @@ def parse_response(res: dict) -> tuple[dict, dict]:
         "models": [res["model"]] if res.get("model") else [],
         "provider": res.get("provider"),
         "usage": {
+            "input_tokens": usage.get("prompt_tokens", 0),
             "output_tokens": usage.get("completion_tokens", 0),
             "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
         },
