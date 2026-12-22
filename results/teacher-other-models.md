@@ -45,7 +45,7 @@ Paired differences in raw CER, 95 % interval:
 | Mistral 5 Flash low, Vibe - openrouter | +0.78 [-1.38, +3.37] |
 
 - Opus 5.5 through Claude Code stays first. Carbon low is a close second, at about $0.70 for 150 lines.
-- The route matters as much as the model: Opus loses 3.8 points when it gets the 25 images in one request, and
+- *Update 2026-12-22: no longer established. On 22 December, Opus through Claude Code reads like Opus through OpenRouter did on the 21st; see [teacher-variance.md](teacher-variance.md).* The route matters as much as the model: Opus loses 3.8 points when it gets the 25 images in one request, and
   Mistral Large 4 gains 3.1 in Vibe. Carbon and Mistral 5 Flash do not care. One image at a time is the likely
   reason but was not isolated: the instructions around the prompt change too.
 - More thinking does not help Carbon or Mistral 5 Flash, and it costs: Carbon medium in Antigravity wrote 3,700

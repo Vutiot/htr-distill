@@ -1,6 +1,6 @@
 # Teacher calibration (BRIEF step 2), 2026-12-21
 
-**Frozen on 2026-12-22**: `claude-opus-5-5` through `claude -p` (subscription), default effort, prompt v1
+**Frozen on 2026-12-22, freeze suspended the same day** (see [teacher-variance.md](teacher-variance.md): Opus 5.5 through Claude Code reads worse on the 22nd than on the 21st, cause unknown): `claude-opus-5-5` through `claude -p` (subscription), default effort, prompt v1
 (`5bda393864f3`), 25 lines per call: the defaults of `scripts/teacher_annotate.py`. Keep them for the whole
 project. Why: best raw CER of every model tried on POPP, fewest silent errors, no worse than Gemini 4 Carbon in
 a blind human judgement, and no API cost.

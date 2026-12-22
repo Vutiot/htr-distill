@@ -30,8 +30,70 @@ days: the images (files dated 21 December, sizes as in `gt.jsonl`), the prompts 
 2.1.353, user settings (not loaded: `--setting-sources ""`), and the model Claude Code reports serving
 (`claude-opus-5-5`). Changed: output tokens per line (116 on the 21st at default, low and high; 134 to 190 on
 the 22nd). The two new runs make the same mistakes as each other ("Cocquart Fanny", "Cuisinier"),
-so this is a change in what is served, not noise. Not yet known: whether it comes from the model behind the
-API or from how Claude Code passes the images. Running Opus through OpenRouter on the same 50 lines would tell.
+so this is a change in what is served, not noise.
+
+The new Claude Code runs look like the Opus 5.5 run made **through OpenRouter on 21 December**
+(`popp_validation_openrouter/opus-5-5-default.first150.jsonl`, prompt v1): CER nopunct 9.52 against 9.12 and
+9.14, and the same mistakes (validation_00017 "Cocquart Fanny 96 Paris … 15358" in all three, where the
+Claude Code runs of the 21st read "Cocquart Maurice 96 Seine … 16352"). Character distance between runs,
+nopunct, in % of the first run's characters:
+
+| Pair | Distance | Identical lines |
+|---|---:|---:|
+| Claude Code 21st, v1 – Claude Code 21st, v1-doubt | 1.7 | 100 / 150 |
+| Claude Code 21st – OpenRouter 21st | 8.2–8.3 | 37–39 |
+| Claude Code 21st – Claude Code 22nd | 7.5–7.7 | 39–42 |
+| OpenRouter 21st – Claude Code 22nd | 5.6–5.9 | 51–57 |
+| Claude Code 22nd, run 2 – run 3 | 4.3 | 59 |
+
+So on 22 December Claude Code gives what the API gave on the 21st. The 3.8-point gain credited to the
+Claude Code harness in [teacher-other-models.md](teacher-other-models.md) (Opus, OpenRouter − Claude Code:
++3.81 raw CER) is **no longer established**: on the 21st, Claude Code may have been served or fed something
+different. The cause is unknown.
+
+## Opus 5.6 reads like "Opus 5.5 through Claude Code" did on 21 December
+
+Same setup (prompt v1, 25 lines per call, default effort, `claude -p` on the subscription), 22 December.
+The CLI prints `unrecognized_model` for `claude-opus-5-6` but the answer reports `claude-opus-5-6` as served.
+
+| Run | Lines | CER raw | CER nopunct | Numbers exact | 5-digit exact | Output tokens/line |
+|---|---:|---:|---:|---:|---:|---:|
+| Opus 5.5, Claude Code, 21/12 | 150 | 11.08 | 5.61 | 82.8 % | 70.7 % | 116 |
+| Opus 5.5, OpenRouter, 21/12 | 150 | 14.89 | 9.52 | 73.2 % | 43.5 % | – |
+| Opus 5.5, Claude Code, 22/12, v1-doubt run 2 | 150 | 14.05 | 9.14 | 74.3 % | 47.8 % | 190 |
+| Opus 5.5, Claude Code, 22/12, v1-doubt run 3 | 150 | 14.22 | 9.12 | 72.8 % | 45.7 % | 193 |
+| **Opus 5.6**, Claude Code, 22/12, run 1 | 150 | 11.13 | 5.59 | 80.5 % | 66.3 % | 116 |
+| **Opus 5.6**, Claude Code, 22/12, run 2 | 150 | 11.44 | 5.89 | 80.1 % | 66.3 % | 116 |
+| Carbon low, OpenRouter, 21/12 | 150 | 12.28 | 6.45 | 77.8 % | 58.7 % | – |
+| Carbon low, OpenRouter, 22/12, v1-doubt run 1 | 150 | 11.80 | 6.05 | 81.2 % | 65.2 % | – |
+| Carbon low, OpenRouter, 22/12, v1-doubt run 2 | 150 | 12.46 | 5.68 | 82.0 % | 66.3 % | – |
+
+First 50 lines, prompt v1:
+
+| Run | CER raw | CER nopunct | Numbers exact | 5-digit exact |
+|---|---:|---:|---:|---:|
+| Opus 5.5, Claude Code, 21/12 | 11.64 | 5.40 | 80.9 % | 75.0 % |
+| Opus 5.5, Claude Code, 22/12, check 1 | 14.29 | 8.89 | 70.8 % | 46.4 % |
+| Opus 5.5, Claude Code, 22/12, check 2 (about 12:00 UTC) | 16.46 | 11.34 | 67.4 % | 39.3 % |
+| Opus 5.6, run 1 / run 2 | 11.86 / 11.97 | 5.73 / 5.78 | 78.7 / 77.5 % | 71.4 / 67.9 % |
+| Carbon low, 21/12 | 13.10 | 5.78 | 78.7 % | 64.3 % |
+
+Distance between readings (nopunct, % of characters; identical lines out of 150):
+
+| Pair | Distance | Identical lines |
+|---|---:|---:|
+| Opus 5.6 run 1 – run 2 | 1.2 | 109 |
+| Opus 5.5 Claude Code 21/12 (default, low) – Opus 5.6 runs | 1.2–1.6 | 103–110 |
+| Opus 5.5 Claude Code 21/12, default – low | 1.5 | 107 |
+| Opus 5.6 runs – Opus 5.5 OpenRouter 21/12 or Claude Code 22/12 | 7.4–8.2 | 36–39 |
+
+The runs labelled "Opus 5.5 through Claude Code" on 21 December are as close to Opus 5.6 as two runs of
+one model, with the same speed (0.8 s/line) and the same 116 output tokens per line; genuine Opus 5.5
+(through the API on the 21st, through Claude Code on the 22nd) forms another group. The likeliest
+explanation is that on 21 December Claude Code was served Opus 5.6, or a model that reads like it, under the
+`claude-opus-5-5` name. This is an inference from the outputs: the served model was not logged on the 21st.
+Opus 5.6 and Carbon low are then close: on 150 lines Opus 5.6 is 0.3 to 1.2 points better in raw CER and level
+to slightly better in nopunct CER.
 
 **Consequence for the frozen teacher**: until this is understood, check every annotation run against a
 few lines with ground truth before using it, and record the date of each run.
