@@ -79,3 +79,19 @@ python scripts/pylaia_predict.py --model-dir models/pylaia-rimes-ours \
 
 Target: CER close to Teklia's 4.5 % on RIMES test. Send back `models/pylaia-rimes-ours/run.json`
 (training time) and `experiment/metrics.csv`.
+
+## C. Poissy: the distillation curve
+
+One 24 GB GPU, with both environments (`pip install -e ".[vlm]"`, and envs/pylaia.md with the cu117 builds). First
+rebuild the training images (corpus/poissy/README.md; the download is slow on purpose), then:
+
+```bash
+python scripts/make_student_sets.py --train-dir data/poissy_train --out data/poissy_students
+VLM_PY=python PYLAIA_ENV=.venv-pylaia bash scripts/run_poissy_students.sh
+```
+
+- Labels are the teacher's first 200, 1,000 and 5,000 readings; both students get the same lines.
+- Qwen3-VL-8B: LoRA settings of the RIMES run, 12, 6 and 3 epochs. The final adapter is tested.
+- PyLaia: starts from Teklia's RIMES model on whitened images, keeping the output weights of known characters
+  (`scripts/pylaia_warm_start.py`). Early stopping on the 49 hand-checked pilot lines.
+- The test set plays no part in training or in the choice of a checkpoint.
