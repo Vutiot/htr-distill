@@ -75,6 +75,8 @@ doubts, and it runs on the subscription.
 
 ## GPT 6.3 Astra (OpenRouter), 2026-12-22
 
+**Decision (2026-12-22): rejected**, as teacher and as second reader.
+
 Same protocol as Carbon: first 150 POPP validation lines, prompt v1 unchanged, 25 lines per call, no
 profession-code context. OpenRouter reported `openai/gpt-6.3-astra` served on every call. Cost: about
 $1.25 for the three runs (low $0.59 with the 25-line trial, medium $0.60, low run 2 about $0.17 by the
