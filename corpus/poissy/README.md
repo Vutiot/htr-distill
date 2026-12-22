@@ -12,7 +12,20 @@ Ernest Meissonier, mayor of Poissy. Many hands.
   in the margin), and so is the library's credit line.
 - **Pilot** (`pilot/`): 50 lines, one per page, from the first 50 handwritten pages of a random page order
   (`page-order.txt`, seed 1869). Four draws were replaced by another line of the same page: two printed
-  lines, one credit line, one modern pencil note by an archivist. `gt.jsonl` has empty texts until the
-  lines are checked by hand.
+  lines, one credit line, one modern pencil note by an archivist. `gt.jsonl` holds the
+  text checked by hand for 49 lines; the 50th is illegible.
 - The building account (roughly pages 026 to 153) is one hand and about a third of the pages, so more than a third of the
   lines. Keep this in mind when drawing the training and test sets.
+
+## Pilot results
+
+49 lines, 1,563 characters. CER in %, 95 % bootstrap interval over lines. The checker started from the readings of
+Opus and Carbon, so errors shared by both may be missed and the teacher CERs are probably a little low.
+
+| Reader | raw | nopunct |
+|---|---|---|
+| Opus 5.6, run 1 | 2.4 [1.0, 4.7] | 1.8 |
+| Opus 5.6, run 2 | 2.6 [1.3, 4.3] | 1.9 |
+| Gemini 4 Carbon low | 2.9 [1.2, 5.0] | 2.6 |
+| pylaia-rimes, not trained on Poissy | 97.8 | 97.3 |
+| same, paper whitened (`scripts/whiten_lines.py`) | 46.6 | 45.0 |
