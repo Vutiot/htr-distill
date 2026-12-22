@@ -114,3 +114,22 @@ Opus 5.6 (voir le fait 6). Leurs fichiers gardent l'étiquette `claude-opus-5-5`
 - **Réserve** : lectures du 21 décembre (Opus très probablement 5.6). **Leçon** : une ligne isolée prive aussi
   l'humain du contexte (colonnes, ligne coupée, codes de la ligne voisine) ; la page de correction devra
   montrer les lignes voisines.
+
+## 10. Le métier permet de contrôler le code
+
+- **Constat** : dans POPP, la plupart des métiers fréquents portent toujours le même code à 5 chiffres ; une table
+  tirée de l'entraînement sert à vérifier les codes lus par un teacher, ou ceux de l'annotation.
+- **Chiffres** : 51 règles (un mot vu dans au moins 5 lignes de l'entraînement ayant un code, avec le même code
+  dans au moins 80 % des cas). Quand une règle s'applique, l'annotation humaine la suit dans 71 lignes sur 74 de la
+  validation et 87 sur 96 du test. Sur les 92 codes des 150 lignes de validation (dernier nombre à 5 chiffres,
+  séparateurs ignorés) : Opus 5.6 en lit 66 à 67 justes sur 3 passages, Carbon low 59 à 66 selon le passage ;
+  pas d'écart net. Le passage de Carbon à 59 perd surtout des codes qu'il écrit « 10 382 » ou « 10,382 », ou
+  auxquels il ajoute un chiffre de marge.
+- **Exemple** : validation_00085, « Docteur », est annoté 19380, alors que les 5 lignes de docteurs et
+  médecins de l'entraînement ont toutes 19382 et que les 3 passages d'Opus 5.6 lisent 19382 : l'annotation est
+  probablement fausse.
+- **Source** : calcul sur `data/raw/popp/*.parquet` et les passages de `results/popp_validation*` (non
+  consigné dans un script du dépôt).
+- **Réserve** : les comptes varient selon la façon d'extraire les codes (un autre calcul trouve 102 codes et
+  55 règles). Quelques règles reposent sur un prénom ou un lieu et sont fortuites. Ces règles servent à évaluer
+  les teachers, jamais à les guider : le teacher reste sans contexte propre au corpus.
