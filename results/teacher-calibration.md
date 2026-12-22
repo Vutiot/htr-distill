@@ -53,6 +53,7 @@ RIMES has long been public: contamination of the teacher cannot be ruled out.
 | Model, POPP test, 479 lines | raw | nopunct |
 |---|---|---|
 | PyLaia (Teklia, trained on RIMES) | 95.29 / 99.97 | 94.73 / 99.75 |
+| PyLaia + language model (both trained on RIMES) | 96.53 / 100.00 | 96.13 / 99.83 |
 | Qwen3-VL-8B zero-shot, bf16 | 55.62 / 127.23 | 28.23 / 60.37 |
 | Qwen3-VL-8B + LoRA RIMES | 56.36 / 99.50 | 45.02 / 79.43 |
 | **Teacher** | **12.11 / 37.49** | **6.43 / 16.60** |
