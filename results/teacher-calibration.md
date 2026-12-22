@@ -54,11 +54,14 @@ RIMES has long been public: contamination of the teacher cannot be ruled out.
 |---|---|---|
 | PyLaia (Teklia, trained on RIMES) | 95.29 / 99.97 | 94.73 / 99.75 |
 | PyLaia + language model (both trained on RIMES) | 96.53 / 100.00 | 96.13 / 99.83 |
+| PyLaia, whitened paper | 78.90 / 100.56 | 73.49 / 100.61 |
+| PyLaia + language model, whitened paper | 74.65 / 100.06 | 72.23 / 99.86 |
 | Qwen3-VL-8B zero-shot, bf16 | 55.62 / 127.23 | 28.23 / 60.37 |
 | Qwen3-VL-8B + LoRA RIMES | 56.36 / 99.50 | 45.02 / 79.43 |
 | **Teacher** | **12.11 / 37.49** | **6.43 / 16.60** |
 
-None of these models was trained on POPP. Qwen's figures include repetition loops.
+None of these models was trained on POPP. Qwen's figures include repetition loops. Whitened paper: `scripts/whiten_lines.py`;
+PyLaia learned on white paper and writes almost nothing on POPP's grey background.
 
 ## Error typology
 
