@@ -57,3 +57,12 @@ Paired differences in raw CER, 95 % interval:
 
 **Shortlist**: Opus 5.5 through Claude Code (default effort) and Gemini 4 Carbon low. Compare both on the
 verified lines of the new collection before freezing the teacher.
+
+## Blind human judgement, Opus 5.5 (Claude Code) against Gemini 4 Carbon low
+
+The 82 of these 150 lines where the two readings differ beyond case, punctuation and spacing were judged
+blind against the image, the two readings in random order (`popp_validation_judgement/`, 2026-12-22):
+Opus better on 36, Carbon on 28, neither on 18. Sign test on the 64 decided lines: p = 0.38, so no
+winner. The judge agreed with the POPP ground truth on 40 of the 56 lines where both took a side; the ground
+truth itself has errors on some of these lines. Opus stays the teacher: it is not worse, it flags its
+doubts, and it runs on the subscription.
