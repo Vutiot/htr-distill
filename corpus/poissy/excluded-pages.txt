@@ -19,3 +19,17 @@
 316 # blank
 263 # blank
 359 # blank cover
+183 # printed
+184 # blank
+251 # newspaper
+257 # printed
+258 # printed
+292 # printed
+294 # printed
+297 # printed
+299 # printed
+300 # printed
+382 # printed table
+018 # cross-written letter
+012 # ink too faint
+014 # ink too faint

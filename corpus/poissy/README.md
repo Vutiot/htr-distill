@@ -19,13 +19,14 @@ Ernest Meissonier, mayor of Poissy. Many hands.
 
 ## Pilot results
 
-49 lines, 1,564 characters. CER in %, 95 % bootstrap interval over lines. The checker started from the readings of
-Opus and Carbon, so errors shared by both may be missed and the teacher CERs are probably a little low.
+49 lines, 1,564 characters, in %, with 95 % bootstrap intervals over lines. The main figure is the WER without case
+or punctuation (`nopunct` level); the raw CER is there for comparison with published results. The checker started from
+the readings of Opus and Carbon, so errors shared by both may be missed and the teacher rates are probably a little low.
 
-| Reader | raw | nopunct |
-|---|---|---|
-| Opus 5.6, run 1 | 2.6 [1.1, 4.9] | 2.0 |
-| Opus 5.6, run 2 | 2.7 [1.4, 4.5] | 2.1 |
-| Gemini 4 Carbon low | 2.8 [1.2, 4.9] | 2.5 |
-| pylaia-rimes, not trained on Poissy | 97.8 | 97.3 |
-| same, paper whitened (`scripts/whiten_lines.py`) | 46.5 | 44.9 |
+| Reader | WER nopunct | CER nopunct | CER raw |
+|---|---|---|---|
+| Opus 5.6, run 1 | 4.3 [1.6, 7.6] | 1.8 [0.5, 3.9] | 2.4 [1.0, 4.7] |
+| Opus 5.6, run 2 | 5.9 [2.7, 9.6] | 1.9 [0.8, 3.5] | 2.6 [1.3, 4.3] |
+| Gemini 4 Carbon low | 6.6 [2.9, 11.0] | 2.3 [0.8, 4.3] | 2.6 [1.1, 4.7] |
+| pylaia-rimes, not trained on Poissy | 100.0 | 97.3 | 97.8 |
+| same, paper whitened (`scripts/whiten_lines.py`) | 78.7 [71.5, 86.0] | 44.9 [38.8, 51.4] | 46.5 [40.6, 52.9] |
