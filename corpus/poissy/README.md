@@ -50,5 +50,7 @@ the readings of Opus and Carbon, so errors shared by both may be missed and the 
 | Opus 5.6, run 1 | 4.3 [1.6, 7.6] | 1.8 [0.5, 3.9] | 2.4 [1.0, 4.7] |
 | Opus 5.6, run 2 | 5.9 [2.7, 9.6] | 1.9 [0.8, 3.5] | 2.6 [1.3, 4.3] |
 | Gemini 4 Carbon low | 6.6 [2.9, 11.0] | 2.3 [0.8, 4.3] | 2.6 [1.1, 4.7] |
-| pylaia-rimes, not trained on Poissy | 100.0 | 97.3 | 97.8 |
-| same, paper whitened (`scripts/whiten_lines.py`) | 78.7 [71.5, 86.0] | 44.9 [38.8, 51.4] | 46.5 [40.6, 52.9] |
+| pylaia-rimes, not trained on Poissy (whitened) | 78.7 [71.5, 86.0] | 44.9 [38.8, 51.4] | 46.5 [40.6, 52.9] |
+
+Whitened: `scripts/whiten_lines.py` turns the paper white, as in RIMES. On the original images this PyLaia writes almost
+nothing (raw CER 97.8).
