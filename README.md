@@ -7,7 +7,8 @@ transcribers, it can have a large model annotate training lines, then train a sm
 that runs offline. **Can that small model read the fonds, and from how many lines?** We
 compare two students, a LoRA-fine-tuned ~8B VLM and PyLaia, trained on Claude's
 transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
-[docs/literature.md](docs/literature.md) for related work.
+[docs/literature.md](docs/literature.md) for related work. Notable findings for the blog post are collected in
+[docs/blog-notes.md](docs/blog-notes.md) (in French): add to it at every step.
 
 ## Status
 
@@ -60,7 +61,7 @@ src/htr_distill/   data.py (download/export Teklia datasets), metrics.py, evalua
 scripts/           teacher_annotate.py, pylaia_train.py, pylaia_predict.py, vlm_predict.py, get_pylaia_rimes.sh
 envs/              environment notes (PyLaia needs its own Python 3.10 env)
 results/<set>/     <model>.jsonl predictions and <model>.metrics.json reports
-docs/              runbook (teacher and GPU runs), literature check
+docs/              runbook (teacher and GPU runs), literature check, notes for the blog post
 tests/             metric tests (pytest)
 ```
 

@@ -1,0 +1,114 @@
+# Faits notables pour le billet
+
+Recueil à compléter à chaque étape du projet. Un fait par entrée : le constat, les chiffres, la source,
+la réserve à garder. Les chiffres viennent des fichiers de `results/`.
+
+Les passages notés « Opus 5.5 par Claude Code » du 21 décembre 2026 ont très probablement été lus par
+Opus 5.6 (voir le fait 6). Leurs fichiers gardent l'étiquette `claude-opus-5-5`.
+
+## 1. Un adaptateur LoRA excellent sur RIMES ne transfère pas
+
+- **Constat** : Qwen3-VL-8B affiné par LoRA sur RIMES lit très bien RIMES, mais ne lit pas mieux POPP et lit plus
+  mal Belfort.
+- **Chiffres** : RIMES test, CER brut 2,05 % [1,31 ; 2,91], contre 3,37 % pour PyLaia + modèle de langue. Hors
+  domaine, CER brut avant → après LoRA : POPP 55,62 → 56,36 % (+0,74 point [-12,04 ; +12,92], non significatif),
+  Belfort 33,78 → 46,83 % (+13,05 points [+3,85 ; +23,07]).
+- **Source** : `results/pod-rtx4090-runs.md`.
+- **Réserve** : une partie de la dégradation vient de boucles de répétition (16 lignes sur POPP, 18 sur Belfort).
+
+## 2. Les erreurs du teacher sur RIMES sont surtout celles de la référence
+
+- **Constat** : 9 lignes du test RIMES portent le texte d'une ligne voisine ; tous les modèles lisent ce que
+  montre l'image.
+- **Chiffres** : ces 9 lignes font 60 % des erreurs de caractères du teacher (415 sur 694). Sans elles, son
+  CER brut passe de 1,75 % à 0,58 %.
+- **Source** : `results/teacher-calibration.md`, section « RIMES: 9 test lines have the wrong ground truth ».
+- **Réserve** : trouvées en regardant les pires lignes du teacher ; il peut y en avoir d'autres. RIMES est public
+  depuis longtemps : une contamination du teacher n'est pas exclue.
+
+## 3. Près de la moitié du CER brut sur POPP vient des conventions
+
+- **Constat** : points d'abréviation, casse et ponctuation pèsent autant que les vraies erreurs de lecture.
+- **Chiffres** : teacher sur POPP test, CER brut 12,11 %, 6,43 % sans casse ni ponctuation (47 % de moins). Sur
+  les 150 lignes de validation : 11,08 % → 5,61 %.
+- **Source** : `results/teacher-calibration.md`, tables par niveau de normalisation.
+- **Réserve** : une part de l'écart est légitime (une abréviation mal ponctuée reste un écart à la source).
+
+## 4. L'effort de réflexion n'aide presque pas à lire une ligne isolée
+
+- **Constat** : de « low » à « high », le teacher ne réfléchit pas ; seul « max » réfléchit vraiment, et il n'aide
+  que sur les chiffres.
+- **Chiffres** : 116 jetons de sortie par ligne de low à high (la transcription seule). Max contre défaut : CER
+  des chiffres -4,3 points [-8,3 ; -0,3], CER brut -0,1 [-1,0 ; +0,7], pour 14,4 s par ligne au lieu de 0,8 et
+  2,4 fois le prix.
+- **Source** : `results/teacher-calibration.md`, table des efforts.
+- **Réserve** : passages du 21 décembre, étiquetés Opus 5.5, très probablement lus par Opus 5.6.
+
+## 5. Le classement des modèles dépend de la tâche
+
+- **Constat** : Fable arrive devant Opus dans des comparatifs publiés, mais derrière sur POPP, à tous les niveaux
+  d'effort.
+- **Chiffres** : Fable 5.2 moins bon de 1,6 à 2,4 points de CER brut ; aussi plus d'erreurs silencieuses (8 à 9 %
+  des mots, contre 5,3 % pour Opus au défaut).
+- **Source** : `results/teacher-calibration.md` (section Fable), `results/teacher-doubt.md` ;
+  [article de Verso](https://verso-genealogy.github.io/articles/en/models/),
+  [article d'AIMultiple](https://aimultiple.com/handwriting-recognition).
+- **Réserve** : la comparaison avec AIMultiple a été faite en conversation et n'est pas consignée dans
+  `results/`. Verso classe sur des noms de registres russes envoyés un par un, pas sur des lignes de tableau.
+  Les passages « Opus » cités sont du 21 décembre (très probablement Opus 5.6).
+
+## 6. La comparaison des passages a repéré un changement de modèle
+
+- **Constat** : le 22 décembre, « Opus 5.5 par Claude Code » s'est mis à lire 3,5 points plus mal. En comparant
+  les passages entre eux, on a vu que ceux du 21 lisaient comme Opus 5.6, et ceux du 22 comme Opus 5.5 par l'API.
+- **Chiffres** : CER sans ponctuation, 150 lignes POPP : 5,61 (21/12) contre 9,1 (22/12) et 9,52 (Opus 5.5 par
+  OpenRouter, 21/12). Opus 5.6 : 5,59 à 5,89. Distance entre les lectures du 21 et celles d'Opus 5.6 : 1,2 à 1,6 %,
+  comme entre deux passages d'un même modèle.
+- **Source** : `results/teacher-variance.md`.
+- **Réserve** : explication probable, pas prouvée : l'auteur participait au bêta-test d'Opus 5.6. Conséquence :
+  le gain de 3,8 points attribué au harness Claude Code face à l'API était sans doute une différence de modèle.
+
+## 7. Un second lecteur différent voit deux fois plus d'erreurs qu'un second passage
+
+- **Constat** : relire les mots où Opus 5.6 et Carbon low divergent trouve près de la moitié des erreurs d'Opus ;
+  un second passage d'Opus n'en trouve qu'un quart, car un modèle refait ses propres erreurs.
+- **Chiffres** : Opus contre Carbon, environ 120 mots en désaccord sur environ 1 230 (10 %), qui contiennent 43 à
+  46 % des erreurs d'Opus. Opus contre Opus : 56 à 58 mots, 20 à 25 % des erreurs. Les mots où Opus et Carbon
+  s'accordent restent faux dans environ 9 % des cas (97 mots).
+- **Source** : `results/teacher-variance.md` ; calcul avec `scripts/teacher_variance.py`.
+- **Réserve** : « faux » veut dire différent de l'annotation humaine de POPP, qui se trompe parfois (fait 9).
+
+## 8. Trier la relecture par les doutes du modèle ne sert presque à rien
+
+- **Constat** : les deux modèles signalent des doutes sur presque toutes les lignes ; ne relire que les
+  désaccords signalés épargne peu de mots, et ces mots sont souvent faux.
+- **Chiffres** : Opus 5.6 signale environ deux erreurs sur trois (rappel 65-66 %), avec une précision de 41-42 %.
+  La règle épargne 6 à 12 % des mots en désaccord et laisse passer 2 à 7 erreurs de plus.
+- **Source** : `results/teacher-variance.md`, `results/teacher-doubt.md`.
+- **Réserve** : mesuré sur 150 lignes POPP ; à revoir sur la nouvelle collection.
+
+## 9. Le jugement humain à l'aveugle ne départage pas Opus et Carbon
+
+- **Constat** : jugées à l'aveugle sur l'image, les 82 lignes où les deux lectures diffèrent ne donnent pas de
+  vainqueur ; l'humain rejoint l'annotation de POPP dans 7 cas sur 10.
+- **Chiffres** : Opus meilleur 36 fois, Carbon 28, aucun 18 (test des signes, p = 0,38). Côté gauche choisi 33
+  fois sur 64 : pas de biais de position. Accord avec l'annotation de POPP sur 40 des 56 lignes où les deux
+  tranchent (71 %, IC 95 % de 59 à 82 %). L'annotation, elle, donne 47 lignes à Opus, 26 à Carbon et 9 égalités.
+
+  | Choix de l'humain | POPP plus proche d'Opus | POPP plus proche de Carbon | Égalité |
+  |---|---|---|---|
+  | Opus (36) | 25 | 5 | 6 |
+  | Carbon (28) | 11 | 15 | 2 |
+  | Aucun (18) | 11 | 6 | 1 |
+
+- **Les 16 désaccords**, relus sur l'image par Claude (pas par un paléographe) :
+  - le choix humain se défend très bien, l'écart venant de la mesure par distance (codes notés en marge,
+    chiffres justes) : lignes 29, 58, 65, 134 ;
+  - l'annotation de POPP semble fausse : ligne 62 (l'image montre 21344, comme les deux modèles, POPP note 21399) ;
+  - discutables : lignes 25, 39, 125, 145 ;
+  - les deux lectures sont fausses : ligne 54 (code barré omis, nom propre incertain) ;
+  - l'annotation semble avoir raison : lignes 2, 18, 28, 49, 89, 102.
+- **Source** : `results/popp_validation_judgement/`, `results/teacher-other-models.md`.
+- **Réserve** : lectures du 21 décembre (Opus très probablement 5.6). **Leçon** : une ligne isolée prive aussi
+  l'humain du contexte (colonnes, ligne coupée, codes de la ligne voisine) ; la page de correction devra
+  montrer les lignes voisines.
