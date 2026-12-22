@@ -16,11 +16,13 @@ export USE_HUB_KERNELS=0 TOKENIZERS_PARALLELISM=false
 mkdir -p "$OUT" logs
 
 vlm_test() { # name, extra arguments
-  "$VLM_PY" scripts/vlm_predict.py --model "$MODEL" --dtype bfloat16 --split-dir "$D/test" \
+  "$VLM_PY" scripts/vlm_predict.py --model "$MODEL" --dtype bfloat16 --split-dir "$D/${SPLIT:-test}" \
     --out "$OUT/$1.jsonl" "${@:2}" 2>&1 | tee -a "logs/$1.log"
 }
 
 vlm_test qwen3-vl-8b-zeroshot
+# Does whitening the paper help the VLM too, as it does PyLaia? Zero-shot only: the LoRA runs keep the colour images.
+SPLIT=test_white vlm_test qwen3-vl-8b-zeroshot-white
 for run in 200:12 1000:6 5000:3; do
   n=${run%:*} epochs=${run#*:} name=qwen3-vl-8b-poissy-$n
   if [ ! -d "checkpoints/$name/final" ]; then
