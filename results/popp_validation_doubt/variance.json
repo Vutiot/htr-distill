@@ -1,0 +1,123 @@
+{
+ "lines": 150,
+ "cer": {
+  "opus1": {
+   "raw": 11.6,
+   "nopunct": 6.14
+  },
+  "opus2": {
+   "raw": 11.55,
+   "nopunct": 6.14
+  },
+  "opus3": {
+   "raw": 11.57,
+   "nopunct": 5.96
+  },
+  "carbon1": {
+   "raw": 11.8,
+   "nopunct": 6.05
+  },
+  "carbon2": {
+   "raw": 12.46,
+   "nopunct": 5.68
+  }
+ },
+ "pairs": {
+  "opus1-opus2": {
+   "lines_pct": 31.3,
+   "words_pct": 4.6
+  },
+  "opus1-opus3": {
+   "lines_pct": 29.3,
+   "words_pct": 4.2
+  },
+  "opus1-carbon1": {
+   "lines_pct": 58.7,
+   "words_pct": 10.1
+  },
+  "opus1-carbon2": {
+   "lines_pct": 58.7,
+   "words_pct": 9.7
+  },
+  "opus2-opus3": {
+   "lines_pct": 31.3,
+   "words_pct": 4.4
+  },
+  "opus2-carbon1": {
+   "lines_pct": 54.0,
+   "words_pct": 9.5
+  },
+  "opus2-carbon2": {
+   "lines_pct": 53.3,
+   "words_pct": 9.5
+  },
+  "opus3-carbon1": {
+   "lines_pct": 55.3,
+   "words_pct": 9.8
+  },
+  "opus3-carbon2": {
+   "lines_pct": 56.0,
+   "words_pct": 9.8
+  },
+  "carbon1-carbon2": {
+   "lines_pct": 30.7,
+   "words_pct": 4.3
+  }
+ },
+ "doubt_rule": {
+  "opus1-carbon1": {
+   "words": 1228,
+   "errors": 178,
+   "disputed": 124,
+   "disputed_errors": 81,
+   "flagged": 113,
+   "flagged_errors": 74,
+   "missing": 23
+  },
+  "opus1-carbon2": {
+   "words": 1228,
+   "errors": 178,
+   "disputed": 119,
+   "disputed_errors": 77,
+   "flagged": 105,
+   "flagged_errors": 71,
+   "missing": 23
+  },
+  "opus2-carbon1": {
+   "words": 1230,
+   "errors": 168,
+   "disputed": 117,
+   "disputed_errors": 74,
+   "flagged": 110,
+   "flagged_errors": 72,
+   "missing": 22
+  },
+  "opus2-carbon2": {
+   "words": 1230,
+   "errors": 168,
+   "disputed": 117,
+   "disputed_errors": 73,
+   "flagged": 103,
+   "flagged_errors": 71,
+   "missing": 22
+  },
+  "opus3-carbon1": {
+   "words": 1233,
+   "errors": 173,
+   "disputed": 121,
+   "disputed_errors": 77,
+   "flagged": 111,
+   "flagged_errors": 73,
+   "missing": 21
+  },
+  "opus3-carbon2": {
+   "words": 1233,
+   "errors": 173,
+   "disputed": 121,
+   "disputed_errors": 74,
+   "flagged": 105,
+   "flagged_errors": 71,
+   "missing": 21
+  }
+ }
+}

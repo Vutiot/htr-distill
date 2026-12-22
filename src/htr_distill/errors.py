@@ -24,11 +24,12 @@ the examples (``--examples``) before quoting a number.
 from __future__ import annotations
 
 import argparse
+import re
 import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Sequence
 
-from .metrics import _strip_word, align, load_lexicon, raw
+from .metrics import _strip_word, align, edit_distance, load_lexicon, raw
 
 CATEGORIES = (
     "case",
@@ -92,6 +93,45 @@ def typology(
     return counts, examples, n_ref_words
 
 
+_THOUSANDS = re.compile(r"(?<!\d)(\d{1,2})[ .](\d{3})(?!\d)")
+
+
+def numbers(text: str) -> list[str]:
+    """Digit runs of a line, thousands separators removed (``21.399`` = ``21 399`` = ``21399``)."""
+    return re.findall(r"\d+", _THOUSANDS.sub(r"\1\2", raw(text)))
+
+
+def digit_metrics(refs: Sequence[str], hyps: Sequence[str]) -> dict:
+    """How well numbers are read, whatever happens to the rest of the line.
+
+    ``exact``: share of the reference numbers found identical, in order; ``five_digit_exact``:
+    the same for five-digit numbers only (the POPP profession codes); ``digit_cer``: edit distance
+    between the digits of both lines (numbers separated by a space) over the reference length;
+    ``extra``: numbers of the hypothesis aligned with nothing.
+    """
+    n = ok = n5 = ok5 = extra = dist = chars = 0
+    for ref, hyp in zip(refs, hyps):
+        r, h = numbers(ref), numbers(hyp)
+        dist += edit_distance(" ".join(r), " ".join(h))
+        chars += len(" ".join(r))
+        n += len(r)
+        n5 += sum(len(x) == 5 for x in r)
+        for op, i, _ in align(r, h):
+            if op == "=":
+                ok += 1
+                ok5 += len(r[i]) == 5
+            elif op == "I":
+                extra += 1
+    return {
+        "n_numbers": n,
+        "exact": ok / n if n else None,
+        "n_five_digit": n5,
+        "five_digit_exact": ok5 / n5 if n5 else None,
+        "digit_cer": dist / chars if chars else None,
+        "extra": extra,
+    }
+
+
 def main(argv: list[str] | None = None) -> None:
     from .evaluate import load_pairs
 
@@ -111,6 +151,13 @@ def main(argv: list[str] | None = None) -> None:
             top = Counter(examples[cat]).most_common(args.examples)
             shown = ", ".join(f"{r!r}->{h!r}" + (f" x{k}" if k > 1 else "") for (r, h), k in top)
             print(f"{cat:>16}: {counts[cat]:5d} ({100 * counts[cat] / max(total, 1):4.1f}% of errors)  {shown}")
+    d = digit_metrics(refs, hyps)
+    if d["n_numbers"]:
+        five = f", 5-digit {100 * d['five_digit_exact']:.1f}% of {d['n_five_digit']}" if d["n_five_digit"] else ""
+        print(
+            f"numbers: {100 * d['exact']:.1f}% of {d['n_numbers']} read exactly{five}, "
+            f"digit CER {100 * d['digit_cer']:.2f}%, {d['extra']} extra"
+        )
 
 
 if __name__ == "__main__":

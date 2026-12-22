@@ -7,14 +7,15 @@ transcribers, it can have a large model annotate training lines, then train a sm
 that runs offline. **Can that small model read the fonds, and from how many lines?** We
 compare two students, a LoRA-fine-tuned ~8B VLM and PyLaia, trained on Claude's
 transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
-[docs/literature.md](docs/literature.md) for related work.
+[docs/literature.md](docs/literature.md) for related work. Notable findings for the blog post are collected in
+[docs/blog-notes.md](docs/blog-notes.md) (in French): add to it at every step.
 
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done and smoke-tested (2B, CPU), 8B GPU runs to do |
-| 2. Calibrate the teacher (Claude, `claude -p`) | annotation script and error typology ready; runs to do (see [docs/runbook.md](docs/runbook.md)) |
+| 2. Calibrate the teacher (Claude, `claude -p`) | done: `claude-opus-5-6` through Claude Code, default effort, prompt v1, 25 lines per call, frozen on 2026-12-22; Gemini 4 Carbon low as second reader (see [results/teacher-calibration.md](results/teacher-calibration.md) and [results/teacher-variance.md](results/teacher-variance.md)). Fun fact: the author was beta-testing Opus 5.6, which probably explains why the Claude Code runs labelled Opus 5.5 on 21 December read like Opus 5.6; comparing runs showed it before the reason was known. |
 | 3. Choose and segment a new unannotated fonds | to do |
 | 4. Distillation curve (200 / 1,000 / 5,000 lines) | to do |
 
@@ -60,7 +61,7 @@ src/htr_distill/   data.py (download/export Teklia datasets), metrics.py, evalua
 scripts/           teacher_annotate.py, pylaia_train.py, pylaia_predict.py, vlm_predict.py, get_pylaia_rimes.sh
 envs/              environment notes (PyLaia needs its own Python 3.10 env)
 results/<set>/     <model>.jsonl predictions and <model>.metrics.json reports
-docs/              runbook (teacher and GPU runs), literature check
+docs/              runbook (teacher and GPU runs), literature check, notes for the blog post
 tests/             metric tests (pytest)
 ```
 

@@ -108,6 +108,29 @@ def test_normalization_ladder():
     assert Level("typo")("D R ?18377") == "D R ?18377"
 
 
+def test_popp_abbreviation_dots():
+    from htr_distill.normalize import Level
+
+    popp = Level("typo", "popp")
+    assert popp("d° Jeanne 85 P. M. ch. empl. 21399") == popp("d° Jeanne 85 P M ch empl 21399")
+    assert popp("S.P.") == popp("S P")
+    assert popp("do. Marie") == popp("d° Marie")
+    assert popp("16.352") == "16.352"  # numbers are left alone
+    assert popp("ajusteur.") == "ajusteur."  # and so are long words
+    assert Level("raw", "popp")("ch.") == "ch."
+    assert Level("typo")("ch.") == "ch."
+
+
+def test_digit_metrics():
+    from htr_distill.errors import digit_metrics, numbers
+
+    assert numbers("Emile 91 M ch 16.352") == numbers("Emile 91 M ch 16 352") == ["91", "16352"]
+    d = digit_metrics(["Jean 85 ch 22408", "Marie 7 f"], ["Jean 85 ch. 22108", "Marle 7 12"])
+    assert d["n_numbers"] == 3 and d["exact"] == pytest.approx(2 / 3)
+    assert d["n_five_digit"] == 1 and d["five_digit_exact"] == 0
+    assert d["extra"] == 1 and d["digit_cer"] == pytest.approx(4 / 9)
+
+
 def test_rimes_conventions_and_ligatures():
     from htr_distill.normalize import Level
 
