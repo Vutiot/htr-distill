@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -75,9 +77,11 @@ def main() -> None:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--gpus", type=int, default=0)
     p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--workers", type=int, default=8)
     p.add_argument("--max-epochs", type=int, default=200)
     p.add_argument("--patience", type=int, default=50, help="early stopping patience in epochs")
     p.add_argument("--lr", type=float, default=5e-4)
+    p.add_argument("--init-model", type=Path, help="fine-tune this model folder (weights.ckpt, syms.txt)")
     p.add_argument("--augment", action="store_true")
     p.add_argument("--seed", type=int, default=74565)
     p.add_argument("--extra", nargs="*", default=[], help="extra arguments passed to pylaia-htr-train-ctc")
@@ -102,9 +106,16 @@ def main() -> None:
         ["pylaia-htr-create-model", str(out / "syms.txt"), *common, *CRNN_ARGS, "--logging.to_stderr_level=WARNING"],
         check=True,
     )
+    init, env, program = [], dict(os.environ), ["pylaia-htr-train-ctc"]
+    if args.init_model:
+        (out / "experiment").mkdir(exist_ok=True)
+        shutil.copy(args.init_model / "weights.ckpt", out / "experiment" / "init.ckpt")
+        env["OLD_SYMS"] = str((args.init_model / "syms.txt").resolve())
+        program = [sys.executable, str(Path(__file__).with_name("pylaia_warm_start.py"))]
+        init = ["--train.pretrain=true", "--common.checkpoint=init.ckpt"]
     img_dirs = f"[{(args.train_dir / 'images').resolve()},{(args.val_dir / 'images').resolve()}]"
     cmd = [
-        "pylaia-htr-train-ctc",
+        *program,
         str(out / "syms.txt"),
         img_dirs,
         str(out / "train.txt"),
@@ -113,6 +124,7 @@ def main() -> None:
         "--common.monitor=va_cer",
         f"--common.seed={args.seed}",
         f"--data.batch_size={args.batch_size}",
+        f"--data.num_workers={args.workers}",  # PyLaia starts one per CPU core, every epoch
         "--data.color_mode=L",
         f"--optimizer.learning_rate={args.lr}",
         "--optimizer.name=RMSProp",
@@ -123,14 +135,16 @@ def main() -> None:
         "--trainer.progress_bar_refresh_rate=0",
         "--logging.to_stderr_level=WARNING",
         f"--logging.filepath={out / 'train.log'}",
+        *init,
         *args.extra,
     ]
     t0 = time.time()
-    res = subprocess.run(cmd)
+    res = subprocess.run(cmd, env=env)
     elapsed = time.time() - t0
-    (out / "run.json").write_text(
-        json.dumps({"cmd": cmd, "train_lines": len(tr), "val_lines": len(va), "seconds": round(elapsed)}, indent=2) + "\n"
-    )
+    if res.returncode == 0:  # run.json marks a complete run
+        (out / "run.json").write_text(
+            json.dumps({"cmd": cmd, "train_lines": len(tr), "val_lines": len(va), "seconds": round(elapsed)}, indent=2) + "\n"
+        )
     ckpts = sorted((out / "experiment").glob("*.ckpt"))
     print(f"training finished in {elapsed / 3600:.2f} h; checkpoints: {[c.name for c in ckpts]}")
     sys.exit(res.returncode)

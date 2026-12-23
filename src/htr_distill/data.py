@@ -100,7 +100,8 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def read_gt(path: Path) -> dict[str, str]:
-    return {r["id"]: r["text"] for r in read_jsonl(path)}
+    """Reference texts by line id. Lines with a ``status`` (illegible, cut) are not scored."""
+    return {r["id"]: r["text"] for r in read_jsonl(path) if not r.get("status")}
 
 
 def main(argv: list[str] | None = None) -> None:

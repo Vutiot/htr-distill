@@ -1,0 +1,35 @@
+176 # cover
+370 # plan
+385 # printed
+315 # printed
+293 # printed
+167 # printed
+253 # printed
+166 # printed
+341 # printed
+383 # printed table
+384 # printed table
+342 # printed
+301 # printed
+252 # newspaper
+298 # printed
+302 # printed
+008 # printed telegram form
+352 # scribbles
+316 # blank
+263 # blank
+359 # blank cover
+183 # printed
+184 # blank
+251 # newspaper
+257 # printed
+258 # printed
+292 # printed
+294 # printed
+297 # printed
+299 # printed
+300 # printed
+382 # printed table
+018 # cross-written letter
+012 # ink too faint
+014 # ink too faint
