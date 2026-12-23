@@ -77,6 +77,7 @@ def main() -> None:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--gpus", type=int, default=0)
     p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--workers", type=int, default=8)
     p.add_argument("--max-epochs", type=int, default=200)
     p.add_argument("--patience", type=int, default=50, help="early stopping patience in epochs")
     p.add_argument("--lr", type=float, default=5e-4)
@@ -123,6 +124,7 @@ def main() -> None:
         "--common.monitor=va_cer",
         f"--common.seed={args.seed}",
         f"--data.batch_size={args.batch_size}",
+        f"--data.num_workers={args.workers}",  # PyLaia starts one per CPU core, every epoch
         "--data.color_mode=L",
         f"--optimizer.learning_rate={args.lr}",
         "--optimizer.name=RMSProp",
