@@ -54,3 +54,29 @@ the readings of Opus and Carbon, so errors shared by both may be missed and the 
 
 Whitened: `scripts/whiten_lines.py` turns the paper white, as in RIMES. On the original images this PyLaia writes almost
 nothing (raw CER 97.8).
+
+## Test results
+
+202 lines, 1,213 words, 6,159 characters, in %, same metrics as the pilot.
+
+| Reader | WER nopunct | CER nopunct |
+|---|---|---|
+| Opus 5.6 | 4.8 [3.4, 6.4] | 1.6 [1.1, 2.2] |
+| Gemini 4 Carbon low | 5.7 [4.1, 7.6] | 2.6 [1.7, 3.7] |
+
+The gap between the two is within the noise (paired bootstrap, p = 0.33). Opus makes more errors on the building account
+(WER 7.8, 40 lines) than on the letters and minutes (4.0, 162 lines).
+
+How `test/gt.jsonl` was made:
+
+- The checker chose between the two readings, shown without names, or typed another text. Case, hyphens, punctuation and
+  spaces were not checked, so do not report raw CER on this set.
+- 5 of the 207 lines have a `status` and are not scored: one illegible, four whose image cuts a word (`cut`).
+- When a price is struck out and corrected in red, the text holds the corrected value.
+- One slip was fixed afterwards against the image: `poissy_212_025`, "Juin 1843 qui exige que la lecture".
+- On the 135 scored lines where both readings agree, no error was found. On POPP about 5 % of the agreed words were
+  wrong, so some shared errors were probably missed and both rates are probably a little low.
+
+```bash
+python -m htr_distill.evaluate corpus/poissy/test/gt.jsonl results/poissy_test/teacher-opus-5-6-v1-b25.jsonl
+```
