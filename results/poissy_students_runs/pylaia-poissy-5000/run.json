@@ -1,0 +1,32 @@
+{
+  "cmd": [
+    "/workspace/htr-distill-poissy/.venv-pylaia/bin/python",
+    "/workspace/htr-distill-poissy/scripts/pylaia_warm_start.py",
+    "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/syms.txt",
+    "[/root/poissy_white/train_white/images,/root/poissy_white/val_white/images]",
+    "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/train.txt",
+    "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/val.txt",
+    "--common.train_path=/workspace/htr-distill-poissy/models/pylaia-poissy-5000",
+    "--common.model_filename=model",
+    "--common.experiment_dirname=experiment",
+    "--common.monitor=va_cer",
+    "--common.seed=74565",
+    "--data.batch_size=8",
+    "--data.num_workers=8",
+    "--data.color_mode=L",
+    "--optimizer.learning_rate=0.0005",
+    "--optimizer.name=RMSProp",
+    "--train.early_stopping_patience=20",
+    "--train.augment_training=false",
+    "--trainer.max_epochs=200",
+    "--trainer.gpus=1",
+    "--trainer.progress_bar_refresh_rate=0",
+    "--logging.to_stderr_level=WARNING",
+    "--logging.filepath=/workspace/htr-distill-poissy/models/pylaia-poissy-5000/train.log",
+    "--train.pretrain=true",
+    "--common.checkpoint=init.ckpt"
+  ],
+  "train_lines": 4991,
+  "val_lines": 49,
+  "seconds": 3172
+}
