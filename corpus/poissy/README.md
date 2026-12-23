@@ -72,6 +72,8 @@ How `test/gt.jsonl` was made:
 - The checker chose between the two readings, shown without names, or typed another text. Case, hyphens, punctuation and
   spaces were not checked, so do not report raw CER on this set.
 - 5 of the 207 lines have a `status` and are not scored: one illegible, four whose image cuts a word (`cut`).
+- With the answers exactly as typed (206 lines, before dropping the four cut lines and fixing the slip below), the WER
+  would be 5.8 for Opus and 6.6 for Carbon.
 - When a price is struck out and corrected in red, the text holds the corrected value.
 - One slip was fixed afterwards against the image: `poissy_212_025`, "Juin 1843 qui exige que la lecture".
 - On the 135 scored lines where both readings agree, no error was found. On POPP about 5 % of the agreed words were
