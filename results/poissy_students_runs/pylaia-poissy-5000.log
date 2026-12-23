@@ -1,0 +1,147 @@
+[2026-12-23 21:01:41,211 INFO laia] Arguments: {'syms': '/workspace/htr-distill-poissy/models/pylaia-poissy-5000/syms.txt', 'fixed_input_height': 128, 'adaptive_pooling': 'avgpool-16', 'save_model': True, 'common': CommonArgs(seed=74565, train_path='/workspace/htr-distill-poissy/models/pylaia-poissy-5000', model_filename='model', experiment_dirname='experiment', monitor=<Monitor.va_cer: 'va_cer'>, checkpoint=None), 'crnn': CreateCRNNArgs(num_input_channels=1, vertical_text=False, cnn_num_features=[12, 24, 48, 48], cnn_kernel_size=[[3, 3], [3, 3], [3, 3], [3, 3]], cnn_stride=[[1, 1], [1, 1], [1, 1], [1, 1]], cnn_dilation=[[1, 1], [1, 1], [1, 1], [1, 1]], cnn_activation=['LeakyReLU', 'LeakyReLU', 'LeakyReLU', 'LeakyReLU'], cnn_poolsize=[[2, 2], [2, 2], [0, 0], [2, 2]], cnn_dropout=[0.0, 0.0, 0.0, 0.0], cnn_batchnorm=[True, True, True, True], rnn_layers=3, rnn_units=256, rnn_dropout=0.5, rnn_type='LSTM', lin_dropout=0.5)}
+[2026-12-23 21:01:41,475 INFO laia] Installed:
+Global seed set to 74565
+[2026-12-23 21:01:41,512 INFO laia] Model has 5343614 parameters
+Global seed set to 74565
+[2026-12-23 21:01:49,843 WARNING laia.common.loader] The file /workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/init.ckpt has been moved to /workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/pretrained/init.ckpt.
+output layer: 94 of 106 symbols kept from the pretrained model
+[2026-12-23 21:01:50,507 WARNING py.warnings] UserWarning: Checkpoint directory /workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment exists and is not empty.
+GPU available: True, used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+Restoring states from the checkpoint file at /workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/pretrained/init_reset.ckpt
+[2026-12-23 21:01:50,792 WARNING py.warnings] LightningDeprecationWarning: `Callback.on_load_checkpoint` signature has changed in v1.3. `trainer` and `pl_module` parameters have been added. Support for the old signature will be removed in v1.5
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-12-23 21:01:52,718 WARNING py.warnings] UserWarning: Experiment logs directory /workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment exists and is not empty. Previous log files in this directory will be deleted when the new ones are saved!
+Restored all states from the checkpoint file at /workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/pretrained/init_reset.ckpt
+
+  | Name      | Type     | Params
+---------------------------------------
+0 | model     | LaiaCRNN | 5.3 M 
+1 | criterion | CTCLoss  | 0     
+---------------------------------------
+5.3 M     Trainable params
+0         Non-trainable params
+5.3 M     Total params
+21.374    Total estimated model params size (MB)
+[2026-12-23 21:01:52,725 WARNING py.warnings] LightningDeprecationWarning: `Trainer.running_sanity_check` has been renamed to `Trainer.sanity_checking` and will be removed in v1.5.
+Global seed set to 74565
+[2026-12-23 21:01:54,690 WARNING py.warnings] LightningDeprecationWarning: One of the returned values {'batch_y_hat'} has a `grad_fn`. We will detach it automatically but this behaviour will change in v1.6. Please detach it manually: `return {'loss': ..., 'something': something.detach()}`
+[2026-12-23 21:02:29,511 WARNING py.warnings] LightningDeprecationWarning: The signature of `Callback.on_train_epoch_end` has changed in v1.3. `outputs` parameter has been removed. Support for the old signature will be removed in v1.5
+Metric va_cer improved. New best score: 0.228
+Epoch 0, global step 623: va_cer reached 0.22838 (best 0.22838), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=0-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.032 >= min_delta = 0.0. New best score: 0.197
+Epoch 1, global step 1247: va_cer reached 0.19671 (best 0.19671), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=1-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.017 >= min_delta = 0.0. New best score: 0.180
+Epoch 2, global step 1871: va_cer reached 0.17979 (best 0.17979), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=2-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.034 >= min_delta = 0.0. New best score: 0.146
+Epoch 3, global step 2495: va_cer reached 0.14591 (best 0.14591), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=3-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.007 >= min_delta = 0.0. New best score: 0.139
+Epoch 4, global step 3119: va_cer reached 0.13910 (best 0.13910), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=4-lowest_va_cer.ckpt" as top 3
+Epoch 5, global step 3743: va_cer reached 0.14081 (best 0.13910), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=5-lowest_va_cer.ckpt" as top 3
+Epoch 6, global step 4367: va_cer reached 0.14381 (best 0.13910), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=6-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.014 >= min_delta = 0.0. New best score: 0.125
+Epoch 7, global step 4991: va_cer reached 0.12535 (best 0.12535), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=7-lowest_va_cer.ckpt" as top 3
+Epoch 8, global step 5615: va_cer reached 0.13493 (best 0.12535), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=8-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.000 >= min_delta = 0.0. New best score: 0.125
+Epoch 9, global step 6239: va_cer reached 0.12489 (best 0.12489), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=9-lowest_va_cer.ckpt" as top 3
+Epoch 10, global step 6863: va_cer was not in top 3
+Epoch 11, global step 7487: va_cer reached 0.12509 (best 0.12489), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=11-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.005 >= min_delta = 0.0. New best score: 0.119
+Epoch 12, global step 8111: va_cer reached 0.11939 (best 0.11939), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=12-lowest_va_cer.ckpt" as top 3
+Epoch 13, global step 8735: va_cer was not in top 3
+Metric va_cer improved by 0.007 >= min_delta = 0.0. New best score: 0.112
+Epoch 14, global step 9359: va_cer reached 0.11240 (best 0.11240), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=14-lowest_va_cer.ckpt" as top 3
+Epoch 15, global step 9983: va_cer reached 0.11311 (best 0.11240), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=15-lowest_va_cer.ckpt" as top 3
+Epoch 16, global step 10607: va_cer was not in top 3
+Epoch 17, global step 11231: va_cer reached 0.11586 (best 0.11240), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=17-lowest_va_cer.ckpt" as top 3
+Epoch 18, global step 11855: va_cer was not in top 3
+Epoch 19, global step 12479: va_cer was not in top 3
+Epoch 20, global step 13103: va_cer was not in top 3
+Metric va_cer improved by 0.004 >= min_delta = 0.0. New best score: 0.108
+Epoch 21, global step 13727: va_cer reached 0.10807 (best 0.10807), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=21-lowest_va_cer.ckpt" as top 3
+Epoch 22, global step 14351: va_cer was not in top 3
+Epoch 23, global step 14975: va_cer was not in top 3
+Epoch 24, global step 15599: va_cer was not in top 3
+Epoch 25, global step 16223: va_cer was not in top 3
+Metric va_cer improved by 0.001 >= min_delta = 0.0. New best score: 0.107
+Epoch 26, global step 16847: va_cer reached 0.10749 (best 0.10749), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=26-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.001 >= min_delta = 0.0. New best score: 0.107
+Epoch 27, global step 17471: va_cer reached 0.10695 (best 0.10695), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=27-lowest_va_cer.ckpt" as top 3
+Epoch 28, global step 18095: va_cer was not in top 3
+Epoch 29, global step 18719: va_cer was not in top 3
+Epoch 30, global step 19343: va_cer was not in top 3
+Epoch 31, global step 19967: va_cer was not in top 3
+Epoch 32, global step 20591: va_cer was not in top 3
+Epoch 33, global step 21215: va_cer was not in top 3
+Epoch 34, global step 21839: va_cer was not in top 3
+Epoch 35, global step 22463: va_cer was not in top 3
+Epoch 36, global step 23087: va_cer was not in top 3
+Epoch 37, global step 23711: va_cer was not in top 3
+Epoch 38, global step 24335: va_cer was not in top 3
+Epoch 39, global step 24959: va_cer was not in top 3
+Metric va_cer improved by 0.001 >= min_delta = 0.0. New best score: 0.106
+Epoch 40, global step 25583: va_cer reached 0.10565 (best 0.10565), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=40-lowest_va_cer.ckpt" as top 3
+Epoch 41, global step 26207: va_cer was not in top 3
+Epoch 42, global step 26831: va_cer was not in top 3
+Epoch 43, global step 27455: va_cer was not in top 3
+Epoch 44, global step 28079: va_cer was not in top 3
+Epoch 45, global step 28703: va_cer was not in top 3
+Epoch 46, global step 29327: va_cer reached 0.10718 (best 0.10565), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=46-lowest_va_cer.ckpt" as top 3
+Metric va_cer improved by 0.001 >= min_delta = 0.0. New best score: 0.105
+Epoch 47, global step 29951: va_cer reached 0.10489 (best 0.10489), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=47-lowest_va_cer.ckpt" as top 3
+Epoch 48, global step 30575: va_cer was not in top 3
+Epoch 49, global step 31199: va_cer was not in top 3
+Epoch 50, global step 31823: va_cer was not in top 3
+Epoch 51, global step 32447: va_cer was not in top 3
+Epoch 52, global step 33071: va_cer reached 0.10571 (best 0.10489), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=52-lowest_va_cer.ckpt" as top 3
+Epoch 53, global step 33695: va_cer was not in top 3
+Epoch 54, global step 34319: va_cer was not in top 3
+Epoch 55, global step 34943: va_cer was not in top 3
+Epoch 56, global step 35567: va_cer was not in top 3
+Epoch 57, global step 36191: va_cer was not in top 3
+Epoch 58, global step 36815: va_cer was not in top 3
+Epoch 59, global step 37439: va_cer was not in top 3
+Epoch 60, global step 38063: va_cer was not in top 3
+Metric va_cer improved by 0.002 >= min_delta = 0.0. New best score: 0.103
+Epoch 61, global step 38687: va_cer reached 0.10304 (best 0.10304), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=61-lowest_va_cer.ckpt" as top 3
+Epoch 62, global step 39311: va_cer was not in top 3
+Epoch 63, global step 39935: va_cer was not in top 3
+Epoch 64, global step 40559: va_cer was not in top 3
+Epoch 65, global step 41183: va_cer was not in top 3
+Epoch 66, global step 41807: va_cer reached 0.10371 (best 0.10304), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=66-lowest_va_cer.ckpt" as top 3
+Epoch 67, global step 42431: va_cer was not in top 3
+Epoch 68, global step 43055: va_cer was not in top 3
+Epoch 69, global step 43679: va_cer was not in top 3
+Epoch 70, global step 44303: va_cer was not in top 3
+Epoch 71, global step 44927: va_cer was not in top 3
+Epoch 72, global step 45551: va_cer was not in top 3
+Metric va_cer improved by 0.000 >= min_delta = 0.0. New best score: 0.103
+Epoch 73, global step 46175: va_cer reached 0.10297 (best 0.10297), saving model to "/workspace/htr-distill-poissy/models/pylaia-poissy-5000/experiment/epoch=73-lowest_va_cer.ckpt" as top 3
+Epoch 74, global step 46799: va_cer was not in top 3
+Epoch 75, global step 47423: va_cer was not in top 3
+Epoch 76, global step 48047: va_cer was not in top 3
+Epoch 77, global step 48671: va_cer was not in top 3
+Epoch 78, global step 49295: va_cer was not in top 3
+Epoch 79, global step 49919: va_cer was not in top 3
+Epoch 80, global step 50543: va_cer was not in top 3
+Epoch 81, global step 51167: va_cer was not in top 3
+Epoch 82, global step 51791: va_cer was not in top 3
+Epoch 83, global step 52415: va_cer was not in top 3
+Epoch 84, global step 53039: va_cer was not in top 3
+Epoch 85, global step 53663: va_cer was not in top 3
+Epoch 86, global step 54287: va_cer was not in top 3
+Epoch 87, global step 54911: va_cer was not in top 3
+Epoch 88, global step 55535: va_cer was not in top 3
+Epoch 89, global step 56159: va_cer was not in top 3
+Epoch 90, global step 56783: va_cer was not in top 3
+Epoch 91, global step 57407: va_cer was not in top 3
+Epoch 92, global step 58031: va_cer was not in top 3
+Monitored metric va_cer did not improve in the last 20 records. Best score: 0.103. Signaling Trainer to stop.
+Epoch 93, global step 58655: va_cer was not in top 3
+Saving latest checkpoint...
+[2026-12-23 21:54:32,941 WARNING py.warnings] LightningDeprecationWarning: `Trainer.train_loop` has been renamed to `Trainer.fit_loop` and will be removed in v1.6.
+Saving latest checkpoint...
+4991 training lines, 49 validation lines, 106 symbols -> /workspace/htr-distill-poissy/models/pylaia-poissy-5000
+training finished in 0.88 h; checkpoints: ['epoch=61-lowest_va_cer.ckpt', 'epoch=66-lowest_va_cer.ckpt', 'epoch=73-lowest_va_cer.ckpt', 'epoch=93-last.ckpt']
+207/207 lines decoded in 14 s (68 ms/line) -> results/poissy_test/pylaia-poissy-5000.jsonl

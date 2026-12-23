@@ -150,3 +150,14 @@ Opus 5.6 (voir le fait 6). Leurs fichiers gardent l'étiquette `claude-opus-5-5`
 - **Réserve** : un seul fonds, un seul prompt (v1, écrit et réglé avec Claude), efforts high et plus non
   essayés. Opus passe par Claude Code, image par image, et Astra par l'API, 25 images par requête : une
   petite partie de l'écart peut venir de la route. Coût total environ 3 $.
+
+## 12. Un petit modèle hors ligne apprend un fonds inconnu sans transcription humaine
+
+- **Constat** : entraîné seulement sur les lectures d'Opus 5.6, un modèle de 8 milliards de paramètres divise ses mots
+  faux par 2,5 sur un fonds que personne n'a transcrit. Il reste loin du teacher.
+- **Chiffres** (mairie de Poissy, 202 lignes vérifiées à la main, WER nopunct) : Qwen 41,3 % sans entraînement, puis 28,0,
+  21,6 et 16,8 % avec 200, 1 000 et 5 000 lignes. PyLaia : 81,4, puis 67,2, 54,6 et 36,9 %. Opus : 4,8 %.
+- **Exemple** : « sation de leurs signatures. » est lu juste par Qwen et « signatières » par PyLaia.
+- **Source** : `results/poissy-students.md`.
+- **Réserve** : un seul entraînement par taille, un seul fonds ; les mêmes mains peuvent être dans l'entraînement et le
+  test ; PyLaia est testé sans modèle de langue.
