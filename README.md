@@ -16,10 +16,17 @@ transcriptions. See [BRIEF.md](BRIEF.md) (French) for the full plan and
 |---|---|
 | 1. Reproduce PyLaia and a VLM on RIMES / POPP / Belfort | data pipeline, metrics, PyLaia inference done; VLM zero-shot script done and smoke-tested (2B, CPU), 8B GPU runs to do |
 | 2. Calibrate the teacher (Claude, `claude -p`) | done: `claude-opus-5-6` through Claude Code, default effort, prompt v1, 25 lines per call, frozen on 2026-12-22; Gemini 4 Carbon low as second reader (see [results/teacher-calibration.md](results/teacher-calibration.md) and [results/teacher-variance.md](results/teacher-variance.md)). Fun fact: the author was beta-testing Opus 5.6, which probably explains why the Claude Code runs labelled Opus 5.5 on 21 December read like Opus 5.6; comparing runs showed it before the reason was known. |
-| 3. Choose and segment a new unannotated fonds | to do |
-| 4. Distillation curve (200 / 1,000 / 5,000 lines) | to do |
+| 3. Choose and segment a new unannotated fonds | done: papers of the Poissy town hall, 1869-1888 (see [corpus/poissy/README.md](corpus/poissy/README.md)) |
+| 4. Distillation curve (200 / 1,000 / 5,000 lines) | done: see [results/poissy-students.md](results/poissy-students.md) |
 
-## Results so far
+## Main result: Poissy
+
+Trained on 5,000 lines read by Opus 5.6, with no human transcription, Qwen3-VL-8B gets 16.8 % of the words wrong on a new
+archive (41.3 % before training) and PyLaia 36.9 % (81.4 % before). Opus itself is at 4.8 %.
+
+![Words wrong against training lines](results/poissy-curve.png)
+
+## Results on public test sets
 
 Test sets, corpus-level CER/WER in %, 95 % bootstrap CI over lines. "raw" keeps case and
 punctuation; "normalized" lowercases and drops punctuation.
